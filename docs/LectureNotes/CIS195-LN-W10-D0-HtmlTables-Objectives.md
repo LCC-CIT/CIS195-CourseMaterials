@@ -46,8 +46,8 @@ This week you will learn how to create tables using HTML and style them using CS
 
 - Headings and footers
 - Cells that span multiple rows or columns
-- Captions
-- CSS styling
+- Table captions
+- CSS table styling
 
 
 
@@ -55,21 +55,23 @@ This week you will learn how to create tables using HTML and style them using CS
 
 - **Register for Winter term**: Registration is open for next term. See the [Registration, Schedules, and the Academic Calendar](https://www.lanecc.edu/programs-academics/registration-schedules-and-academic-calendar) web page for more information and registration links.
 
-  - **Drop-in Winter Reg Fest** on Tuesday, Dec. 1 from 9am–2pm in Building 1, Admissions 102. Get help with admissions, financial aid, academic advising and registration. Plan to arrive before 1pm.
+  - **Drop-in Winter Reg Fest** on Tuesday, Dec. 1 from 9am to 2pm in Building 1, Admissions 102. Get help with admissions, financial aid, academic advising and registration. Plan to arrive before 1pm.
+
+  - **Special Drop-in Reg Fest for CIT**: Thursday, Dec. 3 from 11:00 am to 1:00 pm in building 19, room 226. STudents who are pursing a degree or certificate in the [Computer Information Technology](https://www.lanecc.edu/programs-academics/academic-departments/business-technology-and-trades/computer-information-technology) (CIT) department can meet with an academic advisor, build a personalized academic plan, connect with Financial Aid, and register for winter classes.
 
   - **AAS in Software Development**: If you are pursuing this degree, these are the recommended first-year winter term courses:
-
+  
     - WR 121Z, Composition 1 (or MTH 95 or WR 227Z)
     - CS 161N, Computer Science 1: C# (only offered in winter)
     - CS 133JS, Beginning Programming: JavaScript (only offered in winter)
     - A directed elective (see the electives list in the planner below)
 
     Relevant links:
-
+  
     - <a href="https://lanecc.smartcatalogiq.com/en/current/lcc-catalog/programs-of-study/computer-information-technology/software-development-aas" target="_blank">Degree Requirements</a> for AAS in Software Dev
     - <a href="https://docs.google.com/document/d/1F8CJY1M7A4J9uJtGRDFRyF-0j7l2AVe0vpPE5vcfHXE/edit?tab=t.0" target="_blank">Term-By-Term Sample Planner</a> for AAS in Software Dev
     - <a href="https://lanecc.edu/advising" target="_blank">Academic Advising</a>
-
+  
   
 
 ### This Week's ToDo List
