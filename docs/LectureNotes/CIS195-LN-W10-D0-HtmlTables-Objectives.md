@@ -21,6 +21,20 @@ author: Brian Bird
 | 5. Midterm, Project Proposal              | <mark>10. Tables, Project Completion</mark> |
 |                                           | 11. Final                                   |
 
+## From Your Instructor
+
+This is the last week of class and it's time to finish up the term project and the last lab assignment (see the due dates below) as well as study for the final quiz (see the dates the practice final will be open.)
+
+About half of you have posted a beta version (draft) of your term projet and about a quarter of you have submitted a code review of another student's term project&mdash;great to see those! The rest of you can still post beta versions and do code reviews in time for them to be useful to each other. Let me know if you have questions about any of this!
+
+I am still way behind on grading and now that I'm done preparing new course materials and done being sick (I hope), I will be grading like crazy until it's all done. The college's deadline for me to submit grades is Tuesday, Dec. 15, but I hope to be done before then.
+
+Note that the last date to submit any assignments is Dec. 10, Thursday of next week. No assignments will be accepted after that date.
+
+I hope you all finish well and have enjoyed learning to make web sites. I look forward to seeing all of your term project sites!
+
+
+
 ### Learning Objectives
 
 <figure style="float: right; margin: 0 0 1em 1.5em; width: 200px;">
@@ -35,21 +49,44 @@ This week you will learn how to create tables using HTML and style them using CS
 - Captions
 - CSS styling
 
+
+
+## Announcements
+
+- **Register for Winter term**: Registration is open for next term. See the [Registration, Schedules, and the Academic Calendar](https://www.lanecc.edu/programs-academics/registration-schedules-and-academic-calendar) web page for more information and registration links.
+
+  - **Drop-in Winter Reg Fest** on Tuesday, Dec. 1 from 9am–2pm in Building 1, Admissions 102. Get help with admissions, financial aid, academic advising and registration. Plan to arrive before 1pm.
+
+  - **AAS in Software Development**: If you are pursuing this degree, these are the recommended first-year winter term courses:
+
+    - WR 121Z, Composition 1 (or MTH 95 or WR 227Z)
+    - CS 161N, Computer Science 1: C# (only offered in winter)
+    - CS 133JS, Beginning Programming: JavaScript (only offered in winter)
+    - A directed elective (see the electives list in the planner below)
+
+    Relevant links:
+
+    - <a href="https://lanecc.smartcatalogiq.com/en/current/lcc-catalog/programs-of-study/computer-information-technology/software-development-aas" target="_blank">Degree Requirements</a> for AAS in Software Dev
+    - <a href="https://docs.google.com/document/d/1F8CJY1M7A4J9uJtGRDFRyF-0j7l2AVe0vpPE5vcfHXE/edit?tab=t.0" target="_blank">Term-By-Term Sample Planner</a> for AAS in Software Dev
+    - <a href="https://lanecc.edu/advising" target="_blank">Academic Advising</a>
+
+
+
 ### This Week's ToDo List
 
 - Take reading quiz 9 by Thursday, Dec. 3.
 - Submit Lab 8 by Thursday, Dec. 3.
-- Take the practice final quiz.
+- Submit your [term project](../TermProject/CIS195TermProjectRequirements.md) by Sunday, Dec. 6.
+- Take the practice final quiz: Open Tuesday, Dec. 1 through Monday, Dec. 7.
 
-## ToDo Next Week (Finals Week)
+### ToDo Next Week (Finals Week)
 
 - Take the final quiz: Open Dec. 7 and 8.
-  Take the quiz online from home or any location.
-  You are on your honor not to use any resources other than your one page of notes.
-  Do not use the internet, AI, or help from another person.
-- Submit your [term project](../TermProject/CIS195TermProjectRequirements.md): Sunday, Dec. 6.
+  *Take the quiz online from home or any location.*
+  *You are on your honor not to use any resources other than your one page of notes.*
+  *Do not use the internet, AI, or help from another person.*
 - Submit Lab 9: HTML Tables: Thursday, Dec. 10 (or earlier if you can).
-- No late assignments will be accepted after Thursday, Dec. 10.
+- **No late assignments will be accepted after Thursday, Dec. 10.**
 
 <div style="clear: both;"></div>
 
