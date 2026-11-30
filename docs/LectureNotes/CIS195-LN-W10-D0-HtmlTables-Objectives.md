@@ -25,7 +25,7 @@ author: Brian Bird
 
 This is the last week of class and it's time to finish up the term project and the last lab assignment (see the due dates below) as well as study for the final quiz (see the dates the practice final will be open.)
 
-About half of you have posted a beta version (draft) of your term projet and about a quarter of you have submitted a code review of another student's term project&mdash;great to see those! The rest of you can still post beta versions and do code reviews in time for them to be useful to each other. Let me know if you have questions about any of this!
+About half of you have posted a beta version (draft) of your term project and about a quarter of you have submitted a code review of another student's term project&mdash;great to see those! The rest of you can still post beta versions and do code reviews in time for them to be useful to each other. Let me know if you have questions about any of this!
 
 I am still way behind on grading and now that I'm done preparing new course materials and done being sick (I hope), I will be grading like crazy until it's all done. The college's deadline for me to submit grades is Tuesday, Dec. 15, but I hope to be done before then.
 
