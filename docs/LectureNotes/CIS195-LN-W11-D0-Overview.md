@@ -31,12 +31,24 @@ author: Brian Bird
 - Review the key concepts and skills from the whole term.
 - Demonstrate what you have learned on the final quiz.
 
+
+
+
+
+## Announcements
+
+- Take a Break! Monday&mdash;Thursday,  9:00am - 4:00pm in the  Center Bldg. Student Meeting Room 202. 
+  Stop by [Student Life & Leadership](https://www.lanecc.edu/experience-lane/student-life-and-leadership) to unwind, enjoy some casual activities, grab some FREE food (while supplies last), and recharge before your next study session!
+
+  Hosted by Student Life & Leadership in collaboration with the [Student Government Association (SGA).](https://www.lanecc.edu/experience-lane/lane-student-government-association)
+
+
+
 ### This Week's ToDo List
 
-- Take the final quiz on Tuesday, Dec. 8.
+- Take the final quiz opening on Monday Dec. 7 and closing on  Tuesday, Dec. 8.
   - You may use an 8.5" x 11" sheet of notes during the quiz, but no other resources or assistance.
   - Take the final at home (or anywhere without distractions).
-  - Or take it in the classroom: building 19, room 126. Time: TBD.
 
 <div style="clear: both;"></div>
 

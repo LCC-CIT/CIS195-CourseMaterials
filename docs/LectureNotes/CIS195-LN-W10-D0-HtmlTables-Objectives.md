@@ -70,7 +70,7 @@ This week you will learn how to create tables using HTML and style them using CS
     - <a href="https://docs.google.com/document/d/1F8CJY1M7A4J9uJtGRDFRyF-0j7l2AVe0vpPE5vcfHXE/edit?tab=t.0" target="_blank">Term-By-Term Sample Planner</a> for AAS in Software Dev
     - <a href="https://lanecc.edu/advising" target="_blank">Academic Advising</a>
 
-
+  
 
 ### This Week's ToDo List
 
