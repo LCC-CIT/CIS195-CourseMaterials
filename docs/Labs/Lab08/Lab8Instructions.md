@@ -1,4 +1,4 @@
-﻿# Lab 8 Instructions
+# Lab 8 Instructions
 
 ## Multimedia
 
@@ -28,7 +28,7 @@ Make your multimedia accessible:
   - Audio: a sound file you put in your web site folder. It could be mp3 or another audio format.
 
   - Video: should be the HTML video element and not an embedded YouTube video.
-  - Iframe: embed your own HTML page that is in a file in a folder for your own web site.
+  - Iframe: embed your own HTML page that is in a file in a folder for your own web site. (This will be an additional web page you write.)
 
 - You can use multimedia files you created yourself or that are legal to download and use for academic (non-commercial) web sites. Here are some places to find these:
 
