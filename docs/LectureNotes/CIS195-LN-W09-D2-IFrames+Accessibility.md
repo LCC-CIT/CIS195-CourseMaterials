@@ -28,7 +28,7 @@ Note that some web sites will block embedding of their web pages. In this exampl
 ```html
 <iframe width="400" height="200" src="butterflies.html"></iframe> 
 ```
-  <iframe width="400" height="200" src="butterflies.html"></iframe> 
+<iframe width="400" height="200" src="butterflies.html"></iframe> 
 
 ### Example: Embedding a YouTube Video
 
