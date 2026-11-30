@@ -57,7 +57,7 @@ This week you will learn how to create tables using HTML and style them using CS
 
   - **Drop-in Winter Reg Fest** on Tuesday, Dec. 1 from 9am to 2pm in Building 1, Admissions 102. Get help with admissions, financial aid, academic advising and registration. Plan to arrive before 1pm.
 
-  - **Special Drop-in Reg Fest for CIT**: Thursday, Dec. 3 from 11:00 am to 1:00 pm in building 19, room 226. STudents who are pursing a degree or certificate in the [Computer Information Technology](https://www.lanecc.edu/programs-academics/academic-departments/business-technology-and-trades/computer-information-technology) (CIT) department can meet with an academic advisor, build a personalized academic plan, connect with Financial Aid, and register for winter classes.
+  - **Special Drop-in Reg Fest for CIT**: Thursday, Dec. 3 from 11:00 am to 1:00 pm in building 19, room 226. Students who are pursing a degree or certificate in the [Computer Information Technology](https://www.lanecc.edu/programs-academics/academic-departments/business-technology-and-trades/computer-information-technology) (CIT) department can meet with an academic advisor, build a personalized academic plan, connect with Financial Aid, and register for winter classes.
 
   - **AAS in Software Development**: If you are pursuing this degree, these are the recommended first-year winter term courses:
   
