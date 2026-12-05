@@ -308,6 +308,14 @@ Shared regex features (JSON-escaped, use `fileRegex: "\\.html?$"`):
   a path `fileRegex`, because `webContent.fileCounts` matches file names only. Both parts' "Correct
   syntax" rows are one `html_validate` row (4 pts); "Best practices" is alt text + web-safe names
   (Part 1) and a head comment on each page (Part 2).
+- **Revised again 2026-12-04** to grade into the LibreOffice rubric: `rubricName` is
+  `../../docs/Labs/Lab02/Lab2Rubric-CS195.ods` and `textReport` is gone. Each mapping writes one
+  Grade-sheet row (score in C, comment in E; rows 6–13 and 18–24), because two mappings that share a
+  cell overwrite each other instead of adding up. So: "Correct syntax" is an `html_validate` row
+  per part (2 pts each, both validating the whole site); Part 1 "Best practices" is alt text only
+  (the `name_check` row was dropped); the home-page row is one `element_check` of `home_page` +
+  `home_review_links`; "Images in sub-folder" checks only that `img` sources use `images/` (the
+  `path_exists` row for image files was dropped).
 
 **Lab03** (`CIS195Lab03GradeAssist.csv`) — "Links and image maps", two parts.
 - requiredElements part 1 (ids `p1_*`): `title`; `nav a[href]`; `a[href^='#']`; `a[href] img`; `a[href^='mailto']`; `*[id]`

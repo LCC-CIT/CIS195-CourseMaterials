@@ -1,6 +1,6 @@
 {
+  "rubricName": "../../docs/Labs/Lab02/Lab2Rubric-CS195.ods",
   "titleText": "CIS 195 Lab 2: A Review Web Site",
-  "textReport": true,
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
@@ -35,10 +35,16 @@
         "description": "image with alt text"
       },
       {
+        "id": "home_page",
+        "selector": "html",
+        "dirPattern": "^(?!.*(reviews|images)/)(.*/)?index.html?$",
+        "description": "home page index.html in the site's top folder"
+      },
+      {
         "id": "home_review_links",
         "selector": "a[href*='reviews/']",
         "minCount": 3,
-        "dirPattern": "(^|/)index\\.html?$",
+        "dirPattern": "^(?!.*(reviews|images)/)(.*/)?index.html?$",
         "description": "links on the home page to the three review pages in reviews/"
       },
       {
@@ -93,61 +99,74 @@
       "type": "element_check",
       "ids": ["blockquote"],
       "maxScore": 2,
-      "msg": "Part 1: blockquote"
+      "msg": "Part 1: blockquote",
+      "cell": "C6",
+      "commentCell": "E6"
     },
     {
       "type": "element_check",
       "ids": ["figure", "figcaption"],
       "maxScore": 3,
-      "msg": "Part 1: figure + figcaption"
+      "msg": "Part 1: figure + figcaption",
+      "cell": "C7",
+      "commentCell": "E7"
     },
     {
       "type": "feature",
       "featureId": "special_symbol",
       "maxScore": 3,
-      "msg": "Part 1: special characters (HTML entities)"
+      "msg": "Part 1: special characters (HTML entities)",
+      "cell": "C8",
+      "commentCell": "E8"
     },
     {
       "type": "element_check",
       "ids": ["nested_list"],
       "maxScore": 2,
-      "msg": "Part 1: nested list"
+      "msg": "Part 1: nested list",
+      "cell": "C9",
+      "commentCell": "E9"
     },
     {
       "type": "element_check",
       "ids": ["hr"],
       "maxScore": 1,
-      "msg": "Part 1: horizontal rule"
+      "msg": "Part 1: horizontal rule",
+      "cell": "C10",
+      "commentCell": "E10"
     },
     {
       "type": "feature",
       "featureId": "comments",
       "minCount": 2,
       "maxScore": 1,
-      "msg": "Part 1: two or more comments"
+      "msg": "Part 1: two or more comments",
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "type": "html_validate",
+      "maxScore": 2,
+      "tolerance": 3,
+      "msg": "Part 1: correct syntax (HTML is valid)",
+      "cell": "C12",
+      "commentCell": "E12"
     },
     {
       "type": "element_check",
       "ids": ["img_alt"],
-      "maxScore": 1,
-      "msg": "Part 1 best practices: images have alt text"
-    },
-    {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "Part 1 best practices: file/folder names are web-safe"
-    },
-    {
-      "type": "path_exists",
-      "pathPattern": "^(?!.*/(reviews|images)/)(.*/)?index\\.html?$",
       "maxScore": 2,
-      "msg": "Part 2 home page: index.html in the site's top folder"
+      "msg": "Part 1 best practices: images have alt text",
+      "cell": "C13",
+      "commentCell": "E13"
     },
     {
       "type": "element_check",
-      "ids": ["home_review_links"],
-      "maxScore": 2,
-      "msg": "Part 2 home page: links to the three review pages"
+      "ids": ["home_page", "home_review_links"],
+      "maxScore": 4,
+      "msg": "Part 2: home page index.html linking to the three review pages",
+      "cell": "C18",
+      "commentCell": "E18"
     },
     {
       "type": "feature",
@@ -155,7 +174,9 @@
       "minCount": 3,
       "scoring": "proportional",
       "maxScore": 6,
-      "msg": "Part 2: three review pages"
+      "msg": "Part 2: three review pages",
+      "cell": "C19",
+      "commentCell": "E19"
     },
     {
       "type": "feature",
@@ -163,25 +184,33 @@
       "minCount": 3,
       "scoring": "proportional",
       "maxScore": 4,
-      "msg": "Part 2: review pages in the lowercase reviews/ folder"
+      "msg": "Part 2: review pages in the lowercase reviews/ folder",
+      "cell": "C20",
+      "commentCell": "E20"
     },
     {
       "type": "element_check",
       "ids": ["review_figures"],
       "maxScore": 2,
-      "msg": "Part 2: one figure with an image per review page"
-    },
-    {
-      "type": "path_exists",
-      "pathPattern": "/images/[^/]+\\.([pP][nN][gG]|[jJ][pP][eE]?[gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[sS][vV][gG]|[aA][vV][iI][fF])$",
-      "maxScore": 2,
-      "msg": "Part 2: image files in the lowercase images/ folder"
+      "msg": "Part 2: one figure with an image per review page",
+      "cell": "C21",
+      "commentCell": "E21"
     },
     {
       "type": "element_check",
       "ids": ["img_src_images"],
+      "maxScore": 4,
+      "msg": "Part 2: images loaded from the lowercase images/ folder",
+      "cell": "C22",
+      "commentCell": "E22"
+    },
+    {
+      "type": "html_validate",
       "maxScore": 2,
-      "msg": "Part 2: pages load their images from images/"
+      "tolerance": 3,
+      "msg": "Part 2: correct syntax (HTML is valid)",
+      "cell": "C23",
+      "commentCell": "E23"
     },
     {
       "type": "feature",
@@ -189,13 +218,9 @@
       "minCount": 4,
       "scoring": "proportional",
       "maxScore": 2,
-      "msg": "Part 2 best practices: name/date comment in the head of each page"
-    },
-    {
-      "type": "html_validate",
-      "maxScore": 4,
-      "tolerance": 3,
-      "msg": "Parts 1 and 2: correct syntax (HTML is valid)"
+      "msg": "Part 2 best practices: name/date comment in the head of each page",
+      "cell": "C24",
+      "commentCell": "E24"
     }
   ],
   "validate": {

@@ -5,7 +5,7 @@ Grading configuration for **CIS195**, used by [CS-GradingAssistant](https://gith
 ## What is in this folder
 
 - `course_config.json` — course name, code and Canvas course id.
-- `Lab01` … `Lab08`, `TermProject` — one `<lab>_config.json` each. These are text-report labs (`textReport: true`, no rubric spreadsheets): the tool checks HTML elements, CSS selectors/properties and file counts and writes a `.txt` grade report per student.
+- `Lab01` … `Lab08`, `TermProject` — one `<lab>_config.json` each. The tool checks HTML elements, CSS selectors/properties and file counts. Most are text-report labs (`textReport: true`, no rubric spreadsheet) that write a `.txt` grade report per student. `Lab02` instead fills in the LibreOffice rubric `docs/Labs/Lab02/Lab2Rubric-CS195.ods`, writing a `<Student>_Grade.ods` per student.
 - `notes/CIS195_INTEGRATION.md` — how the old standalone GradingAssistant checks were converted to these configs.
 
 ## Using it
