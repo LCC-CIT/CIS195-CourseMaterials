@@ -1,6 +1,7 @@
 {
   "rubricName": "../../docs/Labs/Lab02/Lab2Rubric-CS195.ods",
   "titleText": "CIS 195 Lab 2: A Review Web Site",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
@@ -42,7 +43,7 @@
       },
       {
         "id": "home_review_links",
-        "selector": "a[href*='reviews/']",
+        "selector": "a[href*='reviews/' i]",
         "minCount": 3,
         "dirPattern": "^(?!.*(reviews|images)/)(.*/)?index.html?$",
         "description": "links on the home page to the three review pages in reviews/"
@@ -56,7 +57,7 @@
       },
       {
         "id": "img_src_images",
-        "selector": "img[src*='images/']",
+        "selector": "img[src*='images/' i]",
         "minCount": 3,
         "description": "images loaded from the images/ folder"
       }
@@ -78,13 +79,15 @@
         "id": "review_pages",
         "regex": "<html[\\s>]",
         "flags": "i",
-        "fileRegex": "^(?!.*/index\\.html?$).*\\.html?$"
+        "fileRegex": "^(?!.*/index\\.html?$).*\\.html?$",
+        "fileFlags": "i"
       },
       {
         "id": "pages_in_reviews",
         "regex": "<html[\\s>]",
         "flags": "i",
-        "fileRegex": "/reviews/[^/]+\\.html?$"
+        "fileRegex": "/reviews/[^/]+\\.html?$",
+        "fileFlags": "i"
       },
       {
         "id": "head_comment_each",
@@ -184,7 +187,7 @@
       "minCount": 3,
       "scoring": "proportional",
       "maxScore": 4,
-      "msg": "Part 2: review pages in the lowercase reviews/ folder",
+      "msg": "Part 2: review pages in the reviews/ folder",
       "cell": "C20",
       "commentCell": "E20"
     },
@@ -200,7 +203,7 @@
       "type": "element_check",
       "ids": ["img_src_images"],
       "maxScore": 4,
-      "msg": "Part 2: images loaded from the lowercase images/ folder",
+      "msg": "Part 2: images loaded from the images/ folder",
       "cell": "C22",
       "commentCell": "E22"
     },
@@ -217,12 +220,23 @@
       "featureId": "head_comment_each",
       "minCount": 4,
       "scoring": "proportional",
-      "maxScore": 2,
-      "msg": "Part 2 best practices: name/date comment in the head of each page",
+      "maxScore": 1,
+      "msg": "Name/date comment in each page's head",
+      "cell": "C24",
+      "commentCell": "E24"
+    },
+    {
+      "type": "name_check",
+      "tolerance": 0,
+      "maxScore": 1,
+      "msg": "Lowercase file and folder names",
       "cell": "C24",
       "commentCell": "E24"
     }
   ],
+  "nameCheck": {
+    "lowercase": true
+  },
   "validate": {
     "htmlRules": {
       "no-inline-style": "off",
@@ -234,5 +248,10 @@
   },
   "canvas": {
     "assignmentId": 151603
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "calibration": {
+    "solution": "../../../CIS195-LabSolutions/Lab02"
   }
 }
