@@ -316,6 +316,13 @@ Shared regex features (JSON-escaped, use `fileRegex: "\\.html?$"`):
   (the `name_check` row was dropped); the home-page row is one `element_check` of `home_page` +
   `home_review_links`; "Images in sub-folder" checks only that `img` sources use `images/` (the
   `path_exists` row for image files was dropped).
+- **Rubric macros added 2026-12-04:** the `.ods` now carries the CS 212 `GradingRubricAndScoring.
+  GradingHelper` Basic module (Reset, Add Comment, Copy to Clipboard buttons), so its Grade sheet
+  follows the CS 212 layout: A2 overall comment, A3 your notes, A4 intro, one `Requirements` header
+  (row 5), part subtotals labeled `Subtotal` (not "Sub-total:", which the macros' `Total:` search
+  could hit), and stock comments under `Comments` below the total. Part 1 rows moved to 7–14
+  (Part 2 stays at 18–24). The module differs from CS 212's in two ways: Reset's default overall
+  comment, and Reset skips rows whose Actual is a formula, so the subtotals survive it.
 
 **Lab03** (`CIS195Lab03GradeAssist.csv`) — "Links and image maps", two parts.
 - requiredElements part 1 (ids `p1_*`): `title`; `nav a[href]`; `a[href^='#']`; `a[href] img`; `a[href^='mailto']`; `*[id]`

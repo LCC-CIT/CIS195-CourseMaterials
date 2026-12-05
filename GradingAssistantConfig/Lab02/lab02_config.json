@@ -100,40 +100,40 @@
       "ids": ["blockquote"],
       "maxScore": 2,
       "msg": "Part 1: blockquote",
-      "cell": "C6",
-      "commentCell": "E6"
+      "cell": "C7",
+      "commentCell": "E7"
     },
     {
       "type": "element_check",
       "ids": ["figure", "figcaption"],
       "maxScore": 3,
       "msg": "Part 1: figure + figcaption",
-      "cell": "C7",
-      "commentCell": "E7"
+      "cell": "C8",
+      "commentCell": "E8"
     },
     {
       "type": "feature",
       "featureId": "special_symbol",
       "maxScore": 3,
       "msg": "Part 1: special characters (HTML entities)",
-      "cell": "C8",
-      "commentCell": "E8"
+      "cell": "C9",
+      "commentCell": "E9"
     },
     {
       "type": "element_check",
       "ids": ["nested_list"],
       "maxScore": 2,
       "msg": "Part 1: nested list",
-      "cell": "C9",
-      "commentCell": "E9"
+      "cell": "C10",
+      "commentCell": "E10"
     },
     {
       "type": "element_check",
       "ids": ["hr"],
       "maxScore": 1,
       "msg": "Part 1: horizontal rule",
-      "cell": "C10",
-      "commentCell": "E10"
+      "cell": "C11",
+      "commentCell": "E11"
     },
     {
       "type": "feature",
@@ -141,24 +141,24 @@
       "minCount": 2,
       "maxScore": 1,
       "msg": "Part 1: two or more comments",
-      "cell": "C11",
-      "commentCell": "E11"
+      "cell": "C12",
+      "commentCell": "E12"
     },
     {
       "type": "html_validate",
       "maxScore": 2,
       "tolerance": 3,
       "msg": "Part 1: correct syntax (HTML is valid)",
-      "cell": "C12",
-      "commentCell": "E12"
+      "cell": "C13",
+      "commentCell": "E13"
     },
     {
       "type": "element_check",
       "ids": ["img_alt"],
       "maxScore": 2,
       "msg": "Part 1 best practices: images have alt text",
-      "cell": "C13",
-      "commentCell": "E13"
+      "cell": "C14",
+      "commentCell": "E14"
     },
     {
       "type": "element_check",
