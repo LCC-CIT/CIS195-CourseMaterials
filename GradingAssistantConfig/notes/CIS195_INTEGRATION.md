@@ -301,6 +301,13 @@ Shared regex features (JSON-escaped, use `fileRegex: "\\.html?$"`):
 - requiredElements: `title`; `a[href]`; `figure > img`; `figure > figcaption`; `img[alt]`; `hr`; `blockquote`; `li`; `:is(ol ol), :is(ol ul), :is(ul ol), :is(ul ul)` (nested list — one selector string, id it `nested_list`)
 - features: `head_comment`, `special_symbol`
 - fileCounts: html ≥ 4; path_exists `index.htm`
+- **Revised 2026-12-04** to match the current `docs/Labs/Lab02/Lab2Instructions.md` (review site with
+  `index.html`, `reviews/`, `images/`) and the 40-point `Lab2Rubric-CS195` rubric: each mapping's
+  `maxScore` is that rubric row's points (Part 1 = 16, Part 2 = 24). Subfolder rows are case-sensitive
+  (lowercase `reviews/`, `images/`), as the instructions require. Page counts use `feature` rows with
+  a path `fileRegex`, because `webContent.fileCounts` matches file names only. Both parts' "Correct
+  syntax" rows are one `html_validate` row (4 pts); "Best practices" is alt text + web-safe names
+  (Part 1) and a head comment on each page (Part 2).
 
 **Lab03** (`CIS195Lab03GradeAssist.csv`) — "Links and image maps", two parts.
 - requiredElements part 1 (ids `p1_*`): `title`; `nav a[href]`; `a[href^='#']`; `a[href] img`; `a[href^='mailto']`; `*[id]`

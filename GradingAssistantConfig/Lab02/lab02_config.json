@@ -1,23 +1,18 @@
 {
-  "titleText": "CIS 195 Lab 2: Lists, Quotes, and Figures",
+  "titleText": "CIS 195 Lab 2: A Review Web Site",
   "textReport": true,
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
       {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
+        "id": "blockquote",
+        "selector": "blockquote",
+        "description": "block quote"
       },
       {
-        "id": "links",
-        "selector": "a[href]",
-        "description": "hyperlink"
-      },
-      {
-        "id": "figure_img",
-        "selector": "figure > img",
-        "description": "image in a figure"
+        "id": "figure",
+        "selector": "figure",
+        "description": "figure"
       },
       {
         "id": "figcaption",
@@ -25,9 +20,9 @@
         "description": "figure caption"
       },
       {
-        "id": "img_alt",
-        "selector": "img[alt]",
-        "description": "image with alt text"
+        "id": "nested_list",
+        "selector": ":is(ol ol), :is(ol ul), :is(ul ol), :is(ul ul)",
+        "description": "nested list"
       },
       {
         "id": "hr",
@@ -35,39 +30,60 @@
         "description": "horizontal rule"
       },
       {
-        "id": "blockquote",
-        "selector": "blockquote",
-        "description": "block quote"
+        "id": "img_alt",
+        "selector": "img[alt]",
+        "description": "image with alt text"
       },
       {
-        "id": "list_item",
-        "selector": "li",
-        "description": "list item"
+        "id": "home_review_links",
+        "selector": "a[href*='reviews/']",
+        "minCount": 3,
+        "dirPattern": "(^|/)index\\.html?$",
+        "description": "links on the home page to the three review pages in reviews/"
       },
       {
-        "id": "nested_list",
-        "selector": ":is(ol ol), :is(ol ul), :is(ul ol), :is(ul ul)",
-        "description": "nested list"
-      }
-    ],
-    "fileCounts": [
+        "id": "review_figures",
+        "selector": "figure img",
+        "minCount": 3,
+        "dirPattern": "(^|/)reviews/",
+        "description": "a figure with an image on each review page"
+      },
       {
-        "id": "html",
-        "pattern": "\\.html?$",
-        "min": 4
+        "id": "img_src_images",
+        "selector": "img[src*='images/']",
+        "minCount": 3,
+        "description": "images loaded from the images/ folder"
       }
     ]
   },
   "analysis": {
     "features": [
       {
-        "id": "head_comment",
-        "regex": "<head>[\\s\\S]*<!--",
+        "id": "special_symbol",
+        "regex": "&(#[0-9]+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);",
         "fileRegex": "\\.html?$"
       },
       {
-        "id": "special_symbol",
-        "regex": "&[a-zA-Z0-9]*;",
+        "id": "comments",
+        "regex": "<!--",
+        "fileRegex": "\\.html?$"
+      },
+      {
+        "id": "review_pages",
+        "regex": "<html[\\s>]",
+        "flags": "i",
+        "fileRegex": "^(?!.*/index\\.html?$).*\\.html?$"
+      },
+      {
+        "id": "pages_in_reviews",
+        "regex": "<html[\\s>]",
+        "flags": "i",
+        "fileRegex": "/reviews/[^/]+\\.html?$"
+      },
+      {
+        "id": "head_comment_each",
+        "regex": "<head[\\s>](?:(?!</head>)[\\s\\S])*?<!--",
+        "flags": "i",
         "fileRegex": "\\.html?$"
       }
     ]
@@ -75,43 +91,111 @@
   "mappings": [
     {
       "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required HTML elements present"
+      "ids": ["blockquote"],
+      "maxScore": 2,
+      "msg": "Part 1: blockquote"
     },
     {
-      "type": "file_count",
-      "countId": "html",
-      "maxScore": 1,
-      "msg": "At least 4 HTML files"
-    },
-    {
-      "type": "path_exists",
-      "pathPattern": "index.htm",
-      "maxScore": 1,
-      "msg": "Home page named index.html"
-    },
-    {
-      "type": "feature",
-      "featureId": "head_comment",
-      "maxScore": 1,
-      "msg": "Comment in the head section"
+      "type": "element_check",
+      "ids": ["figure", "figcaption"],
+      "maxScore": 3,
+      "msg": "Part 1: figure + figcaption"
     },
     {
       "type": "feature",
       "featureId": "special_symbol",
-      "maxScore": 1,
-      "msg": "Special symbol (HTML entity) used"
+      "maxScore": 3,
+      "msg": "Part 1: special characters (HTML entities)"
     },
     {
-      "type": "html_validate",
+      "type": "element_check",
+      "ids": ["nested_list"],
+      "maxScore": 2,
+      "msg": "Part 1: nested list"
+    },
+    {
+      "type": "element_check",
+      "ids": ["hr"],
       "maxScore": 1,
-      "tolerance": 3,
-      "msg": "HTML is valid"
+      "msg": "Part 1: horizontal rule"
+    },
+    {
+      "type": "feature",
+      "featureId": "comments",
+      "minCount": 2,
+      "maxScore": 1,
+      "msg": "Part 1: two or more comments"
+    },
+    {
+      "type": "element_check",
+      "ids": ["img_alt"],
+      "maxScore": 1,
+      "msg": "Part 1 best practices: images have alt text"
     },
     {
       "type": "name_check",
       "maxScore": 1,
-      "msg": "File/folder names are web-safe"
+      "msg": "Part 1 best practices: file/folder names are web-safe"
+    },
+    {
+      "type": "path_exists",
+      "pathPattern": "^(?!.*/(reviews|images)/)(.*/)?index\\.html?$",
+      "maxScore": 2,
+      "msg": "Part 2 home page: index.html in the site's top folder"
+    },
+    {
+      "type": "element_check",
+      "ids": ["home_review_links"],
+      "maxScore": 2,
+      "msg": "Part 2 home page: links to the three review pages"
+    },
+    {
+      "type": "feature",
+      "featureId": "review_pages",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 6,
+      "msg": "Part 2: three review pages"
+    },
+    {
+      "type": "feature",
+      "featureId": "pages_in_reviews",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 4,
+      "msg": "Part 2: review pages in the lowercase reviews/ folder"
+    },
+    {
+      "type": "element_check",
+      "ids": ["review_figures"],
+      "maxScore": 2,
+      "msg": "Part 2: one figure with an image per review page"
+    },
+    {
+      "type": "path_exists",
+      "pathPattern": "/images/[^/]+\\.([pP][nN][gG]|[jJ][pP][eE]?[gG]|[gG][iI][fF]|[wW][eE][bB][pP]|[sS][vV][gG]|[aA][vV][iI][fF])$",
+      "maxScore": 2,
+      "msg": "Part 2: image files in the lowercase images/ folder"
+    },
+    {
+      "type": "element_check",
+      "ids": ["img_src_images"],
+      "maxScore": 2,
+      "msg": "Part 2: pages load their images from images/"
+    },
+    {
+      "type": "feature",
+      "featureId": "head_comment_each",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 2,
+      "msg": "Part 2 best practices: name/date comment in the head of each page"
+    },
+    {
+      "type": "html_validate",
+      "maxScore": 4,
+      "tolerance": 3,
+      "msg": "Parts 1 and 2: correct syntax (HTML is valid)"
     }
   ],
   "validate": {
