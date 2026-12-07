@@ -46,12 +46,17 @@ author: Brian Bird
 
 ### This Week's ToDo List
 
-- Take the final quiz opening on Monday Dec. 7 and closing on  Tuesday, Dec. 8.
-  - You may use an 8.5" x 11" sheet of notes during the quiz, but no other resources or assistance.
-  - Take the final at home (or anywhere without distractions).
+- - Take the final quiz: Open Dec. 7 and 8.
+    *Take the quiz online from home or any location.*
+    *You are on your honor not to use any resources other than your one page of notes.*
+    *Do not use the internet, AI, or help from another person.*
+  - Submit Lab 9: HTML Tables: Thursday, Dec. 10 (or earlier if you can).
+  - **No late assignments will be accepted after Thursday, Dec. 10.**
 
 <div style="clear: both;"></div>
 
 ------
 
 <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank"><img src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" alt="Creative Commons License"></a> Web Authoring Lecture Notes by <a href="https://profbird.dev" target="_blank">Brian Bird</a>, 2018, revised <time>2026</time>, are licensed under a <a href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+
+---
