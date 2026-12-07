@@ -46,12 +46,12 @@ author: Brian Bird
 
 ### This Week's ToDo List
 
-- - Take the final quiz: Open Dec. 7 and 8.
-    *Take the quiz online from home or any location.*
-    *You are on your honor not to use any resources other than your one page of notes.*
-    *Do not use the internet, AI, or help from another person.*
-  - Submit Lab 9: HTML Tables: Thursday, Dec. 10 (or earlier if you can).
-  - **No late assignments will be accepted after Thursday, Dec. 10.**
+- Take the final quiz: Open Dec. 7 and 8.
+  *Take the quiz online from home or any location.*
+  *You are on your honor not to use any resources other than your one page of notes.*
+  *Do not use the internet, AI, or help from another person.*
+- Submit Lab 9: HTML Tables: Thursday, Dec. 10 (or earlier if you can).
+- **No late assignments will be accepted after Thursday, Dec. 10.**
 
 <div style="clear: both;"></div>
 
