@@ -261,6 +261,9 @@
       ]
     }
   },
+  "canvas": {
+    "assignmentId": 151606
+  },
   "titleCell": "A1",
   "summaryCell": "A2",
   "graderCell": "E1"
