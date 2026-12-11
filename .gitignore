@@ -180,3 +180,4 @@ vendor/
 
 # lychee link checker cache
 .lycheecache
+*.ods#
