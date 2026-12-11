@@ -192,7 +192,7 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 - Lab Assignment
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/Labs/Lab05/Lab5Instructions.html" target="_blank">Lab 5 Instructions</a>
-  - [Lab 5 Rubric](Labs/Lab05/Lab5Rubric-CS195.htm)
+  - [Lab 5 Rubric](Labs/Lab05/Lab5Rubric-CIS195.html)
 
 
 ### 7. CSS Flexbox and Grid
