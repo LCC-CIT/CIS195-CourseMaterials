@@ -195,9 +195,7 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }],
-      "doctype-style": "off",
-      "void-style": "off"
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
   },
   "canvas": {

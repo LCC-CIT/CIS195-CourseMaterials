@@ -6,6 +6,12 @@
   "defaults": {
     "siteDownload": {
       "urlType": "citstudent"
+    },
+    "validate": {
+      "htmlRules": {
+        "doctype-style": "off",
+        "void-style": "off"
+      }
     }
   }
 }

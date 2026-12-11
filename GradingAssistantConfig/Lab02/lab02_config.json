@@ -253,6 +253,7 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
+  "summaryComments": { "cells": ["A29", "A30", "A31", "A32", "A33"], "cutoffs": [0.95, 0.9, 0.8, 0.7] },
   "calibration": {
     "solution": "../../../CIS195-LabSolutions/Lab02"
   }

@@ -221,6 +221,7 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
+  "summaryComments": { "cells": ["A31", "A32", "A33", "A34"] },
   "graderCell": "E1",
   "calibration": {
     "starter": "../../../CIS195-LabSolutions/Lab02"

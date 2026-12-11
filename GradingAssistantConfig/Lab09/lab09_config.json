@@ -120,5 +120,6 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
+  "summaryComments": { "cells": ["A38", "A39", "A40", "A41"] },
   "graderCell": "E1"
 }
