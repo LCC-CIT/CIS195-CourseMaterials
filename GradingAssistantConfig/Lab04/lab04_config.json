@@ -1,63 +1,208 @@
 {
-  "titleText": "CIS 195 Lab 4: Introduction to CSS",
-  "textReport": true,
+  "rubricName": "../../docs/Labs/Lab04/Lab4Rubric-CIS195.ods",
+  "titleText": "Lab 4: CSS Styles",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
       {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
+        "id": "embedded_style",
+        "selector": "head style",
+        "dirPattern": "^(?!.*(reviews|images)/)(.*/)?index\\.html?$",
+        "description": "embedded style (a style element in the head of the home page)"
       },
       {
-        "id": "embedded_css",
-        "selector": "style",
-        "description": "embedded style sheet"
+        "id": "inline_style",
+        "selector": "body [style]",
+        "dirPattern": "^(?!.*(reviews|images)/)(.*/)?index\\.html?$",
+        "description": "in-line style (a style attribute on an element of the home page)"
+      }
+    ],
+    "fileCounts": [
+      {
+        "id": "css",
+        "pattern": "\\.css$",
+        "min": 1
+      }
+    ]
+  },
+  "analysis": {
+    "features": [
+      {
+        "id": "embedded_rules",
+        "regex": "\\{(?=[^<]*</style>)",
+        "flags": "i",
+        "fileRegex": "^(?!.*(reviews|images)/)(.*/)?index\\.html?$",
+        "fileFlags": "i"
       },
       {
-        "id": "external_css",
-        "selector": "link[href][rel='stylesheet']",
-        "description": "external style sheet link"
+        "id": "css_rules",
+        "regex": "\\{",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
       },
       {
-        "id": "inline_css",
-        "selector": "[style]",
-        "description": "inline style attribute"
+        "id": "element_selector",
+        "regex": "(?:^|[},])\\s*[a-z][a-z0-9]*\\s*[{,]",
+        "flags": "im",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
       },
       {
-        "id": "id_attr",
-        "selector": "[id]",
-        "description": "element with an id attribute"
+        "id": "contextual_selector",
+        "regex": "(?:^|[},])\\s*[\\w.#:-]+\\s+[\\w.#:>*-][^{};,]*\\{",
+        "flags": "m",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
       },
       {
-        "id": "class_attr",
-        "selector": "[class]",
-        "description": "element with a class attribute"
+        "id": "id_selector",
+        "regex": "#[A-Za-z_-][\\w-]*[^{};]*\\{",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "class_selector",
+        "regex": "\\.[A-Za-z_-][\\w-]*[^{};]*\\{",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "property_types",
+        "regex": "[{;]\\s*([a-z-]+)\\s*:(?![\\s\\S]*[{;]\\s*\\1\\s*:)",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "stylesheet_links",
+        "regex": "<link\\b[^>]*\\bstylesheet\\b",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
       }
     ]
   },
   "mappings": [
     {
       "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required HTML/CSS hookup elements present"
+      "ids": ["embedded_style"],
+      "maxScore": 2,
+      "msg": "Part 1: embedded style on the home page",
+      "cell": "C7",
+      "commentCell": "E7"
+    },
+    {
+      "type": "feature",
+      "featureId": "embedded_rules",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 6,
+      "msg": "Part 1: three rules in the embedded style",
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "type": "element_check",
+      "ids": ["inline_style"],
+      "maxScore": 2,
+      "msg": "Part 1: in-line style on the home page",
+      "cell": "C9",
+      "commentCell": "E9"
     },
     {
       "type": "html_validate",
-      "maxScore": 1,
+      "maxScore": 3,
       "tolerance": 3,
-      "msg": "HTML is valid"
+      "msg": "Part 1: code style and syntax (HTML is valid)",
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "type": "file_count",
+      "countId": "css",
+      "maxScore": 3,
+      "msg": "Part 2: external style sheet (site.css)",
+      "cell": "C15",
+      "commentCell": "E15"
+    },
+    {
+      "type": "feature",
+      "featureId": "css_rules",
+      "minCount": 8,
+      "scoring": "proportional",
+      "maxScore": 8,
+      "msg": "Part 2: eight rules in the external style sheet",
+      "cell": "C16",
+      "commentCell": "E16"
+    },
+    {
+      "type": "feature",
+      "featureId": "element_selector",
+      "maxScore": 1,
+      "msg": "Part 2: element selector",
+      "cell": "C17",
+      "commentCell": "E17"
+    },
+    {
+      "type": "feature",
+      "featureId": "contextual_selector",
+      "maxScore": 1,
+      "msg": "Part 2: contextual (descendant) selector",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "feature",
+      "featureId": "id_selector",
+      "maxScore": 1,
+      "msg": "Part 2: id selector",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "type": "feature",
+      "featureId": "property_types",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 4,
+      "msg": "Part 2: four different property types",
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "type": "feature",
+      "featureId": "stylesheet_links",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 4,
+      "msg": "Part 2: style sheet linked to each page (home page and three reviews)",
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "type": "feature",
+      "featureId": "class_selector",
+      "maxScore": 1,
+      "msg": "Part 2: class selector",
+      "cell": "C22",
+      "commentCell": "E22"
     },
     {
       "type": "css_validate",
-      "maxScore": 1,
+      "maxScore": 2,
       "tolerance": 3,
-      "msg": "CSS is valid"
+      "msg": "Part 2: CSS is valid",
+      "cell": "C23",
+      "commentCell": "E23"
     },
     {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "File/folder names are web-safe"
+      "type": "html_validate",
+      "maxScore": 2,
+      "tolerance": 3,
+      "msg": "Part 2: HTML is valid",
+      "cell": "C23",
+      "commentCell": "E23"
     }
   ],
   "validate": {
@@ -66,10 +211,17 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
   },
   "canvas": {
     "assignmentId": 151605
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1",
+  "calibration": {
+    "starter": "../../../CIS195-LabSolutions/Lab02"
   }
 }

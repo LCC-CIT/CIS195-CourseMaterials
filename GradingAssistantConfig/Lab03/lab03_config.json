@@ -1,124 +1,179 @@
 {
-  "titleText": "CIS 195 Lab 3: Links and Image Maps",
-  "textReport": true,
+  "rubricName": "../../docs/Labs/Lab03/Lab3Rubric-CIS195.ods",
+  "titleText": "Lab 3: Linking",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
       {
-        "id": "p1_title",
-        "selector": "title",
-        "description": "page title"
-      },
-      {
-        "id": "p1_nav_link",
+        "id": "nav_links",
         "selector": "nav a[href]",
-        "description": "link in a nav element"
+        "description": "nav element with links"
       },
       {
-        "id": "p1_fragment_link",
-        "selector": "a[href^='#']",
-        "description": "same-page (fragment) link"
-      },
-      {
-        "id": "p1_image_link",
+        "id": "image_link",
         "selector": "a[href] img",
-        "description": "image used as a link"
+        "description": "image link (an image inside a hyperlink)"
       },
       {
-        "id": "p1_mailto_link",
-        "selector": "a[href^='mailto']",
-        "description": "mailto link"
+        "id": "mailto_link",
+        "selector": "a[href^='mailto:' i]",
+        "description": "link to an e-mail address"
       },
       {
-        "id": "p1_id_attr",
-        "selector": "*[id]",
-        "description": "element with an id attribute"
-      },
-      {
-        "id": "p2_usemap",
+        "id": "img_usemap",
         "selector": "img[usemap]",
         "description": "image with a usemap attribute"
       },
       {
-        "id": "p2_map",
+        "id": "map_name",
         "selector": "map[name]",
         "description": "named map element"
       },
       {
-        "id": "p2_area_shape",
-        "selector": "map > area[shape]",
-        "description": "map area with a shape"
+        "id": "area_rect",
+        "selector": "map area[shape='rect' i][href]",
+        "description": "rect hot-spot"
       },
       {
-        "id": "p2_area_href",
-        "selector": "area[href]",
-        "description": "map area with a link"
-      }
-    ],
-    "fileCounts": [
+        "id": "area_circle",
+        "selector": "map area[shape='circle' i][href]",
+        "description": "circle hot-spot"
+      },
       {
-        "id": "html",
-        "pattern": "\\.html?$",
-        "min": 5
+        "id": "area_poly",
+        "selector": "map area[shape='poly' i][href]",
+        "description": "poly hot-spot"
+      },
+      {
+        "id": "base_or_subfolder",
+        "selector": "base[href], area[href*='/']",
+        "description": "linked pages in a sub-folder (a base element, or hot-spot links into a folder)"
+      },
+      {
+        "id": "link_to_page_id",
+        "selector": "area[href*='#']:not([href^='#']), a[href*='.htm' i][href*='#']",
+        "description": "link to an id on another page (filename.html#id)"
       }
     ]
   },
   "analysis": {
     "features": [
       {
-        "id": "head_comment",
-        "regex": "<head>[\\s\\S]*<!--",
-        "fileRegex": "\\.html?$"
+        "id": "id_links",
+        "regex": "<a\\s[^>]*href\\s*=\\s*[\"']?#[^\"'\\s>]",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "linked_pages",
+        "regex": "<html[\\s>]",
+        "flags": "i",
+        "fileRegex": "^(?!(.*/)?index\\.html?$).*\\.html?$",
+        "fileFlags": "i"
       }
     ]
   },
   "mappings": [
     {
       "type": "element_check",
-      "ids": [
-        "p1_title",
-        "p1_nav_link",
-        "p1_fragment_link",
-        "p1_image_link",
-        "p1_mailto_link",
-        "p1_id_attr"
-      ],
-      "maxScore": 1,
-      "msg": "Part 1: required link elements present"
-    },
-    {
-      "type": "element_check",
-      "ids": [
-        "p2_usemap",
-        "p2_map",
-        "p2_area_shape",
-        "p2_area_href"
-      ],
-      "maxScore": 1,
-      "msg": "Part 2: image map elements present"
-    },
-    {
-      "type": "file_count",
-      "countId": "html",
-      "maxScore": 1,
-      "msg": "At least 5 HTML files"
+      "ids": ["nav_links"],
+      "maxScore": 3,
+      "msg": "Part 1: nav element with links",
+      "cell": "C7",
+      "commentCell": "E7"
     },
     {
       "type": "feature",
-      "featureId": "head_comment",
-      "maxScore": 1,
-      "msg": "Comment in the head section"
+      "featureId": "id_links",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 5,
+      "msg": "Part 1: four or more links to ids on the same page",
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "type": "element_check",
+      "ids": ["image_link"],
+      "maxScore": 3,
+      "msg": "Part 1: image link",
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "type": "element_check",
+      "ids": ["mailto_link"],
+      "maxScore": 3,
+      "msg": "Part 1: link to an e-mail address",
+      "cell": "C10",
+      "commentCell": "E10"
     },
     {
       "type": "html_validate",
-      "maxScore": 1,
+      "maxScore": 2,
       "tolerance": 3,
-      "msg": "HTML is valid"
+      "msg": "Part 1: code quality (HTML is valid)",
+      "cell": "C12",
+      "commentCell": "E12"
+    },
+    {
+      "type": "element_check",
+      "ids": ["img_usemap", "map_name"],
+      "maxScore": 3,
+      "msg": "Part 2: image with an image map",
+      "cell": "C17",
+      "commentCell": "E17"
+    },
+    {
+      "type": "element_check",
+      "ids": ["area_rect", "area_circle", "area_poly"],
+      "maxScore": 6,
+      "msg": "Part 2: hot-spots using rect, circle and poly",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "element_check",
+      "ids": ["base_or_subfolder"],
+      "maxScore": 3,
+      "msg": "Part 2: linked pages in a sub-folder",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "type": "feature",
+      "featureId": "linked_pages",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 6,
+      "msg": "Part 2: three linked pages",
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "type": "element_check",
+      "ids": ["link_to_page_id"],
+      "maxScore": 3,
+      "msg": "Part 2: link to filename.html#id",
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "type": "html_validate",
+      "maxScore": 2,
+      "tolerance": 3,
+      "msg": "Part 2: code quality (HTML is valid)",
+      "cell": "C22",
+      "commentCell": "E22"
     },
     {
       "type": "name_check",
       "maxScore": 1,
-      "msg": "File/folder names are web-safe"
+      "msg": "Web-safe file and folder names",
+      "cell": "C22",
+      "commentCell": "E22"
     }
   ],
   "validate": {
@@ -127,10 +182,17 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
   },
   "canvas": {
     "assignmentId": 151604
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1",
+  "calibration": {
+    "solution": "../../../CIS195-LabSolutions/Lab03"
   }
 }

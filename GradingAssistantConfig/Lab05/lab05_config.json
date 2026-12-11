@@ -1,0 +1,267 @@
+{
+  "rubricName": "../../docs/Labs/Lab05/Lab5Rubric-CIS195.ods",
+  "titleText": "Lab 5: CSS Layout",
+  "language": "html",
+  "runtimeCheck": "none",
+  "webContent": {
+    "fileCounts": [
+      {
+        "id": "css",
+        "pattern": "\\.css$",
+        "min": 2
+      }
+    ]
+  },
+  "analysis": {
+    "features": [
+      {
+        "id": "background_image",
+        "regex": "background(-image)?\\s*:[^;}]*url\\(",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "body_fixed_width",
+        "regex": "(?<![\\w.#-])body(?![\\w-])[^{}<;]*\\{[^}]*(?<![\\w-])(max-)?width\\s*:\\s*[\\d.]+\\s*(px|em|rem|pt|cm|mm|in|ch)",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "float_right",
+        "regex": "float\\s*:\\s*right",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "clear_float",
+        "regex": "clear\\s*:\\s*(both|right|left)",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "pages_with_nav",
+        "regex": "<nav[\\s>](?=[\\s\\S]*?<a\\s)",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "figure_padding",
+        "regex": "((?<![\\w.#-])figure(?![\\w-])|\\.[A-Za-z_-][\\w-]*)[^{}<;]*\\{[^}]*(?<![\\w-])padding(-(top|right|bottom|left))?\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "figure_border",
+        "regex": "((?<![\\w.#-])figure(?![\\w-])|\\.[A-Za-z_-][\\w-]*)[^{}<;]*\\{[^}]*(?<![\\w-])border(-(top|right|bottom|left|width|style|color))?\\s*:\\s*(?!none\\b|0\\s*[;}])",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "figure_margin",
+        "regex": "((?<![\\w.#-])figure(?![\\w-])|\\.[A-Za-z_-][\\w-]*)[^{}<;]*\\{[^}]*(?<![\\w-])margin(-(top|right|bottom|left))?\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "figure_rounded",
+        "regex": "((?<![\\w.#-])figure(?![\\w-])|\\.[A-Za-z_-][\\w-]*)[^{}<;]*\\{[^}]*border(-[a-z]+)?-radius\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "relative_offset",
+        "regex": "\\{(?=[^}]*position\\s*:\\s*relative)(?=[^}]*(?<![\\w-])(top|right|bottom|left)\\s*:)",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "header_background_image",
+        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*background(-image)?\\s*:[^;}]*url\\(",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "h1_z_index",
+        "regex": "(?<![\\w.#-])h1(?![\\w-])[^{}<;]*\\{[^}]*z-index\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.css$",
+        "fileFlags": "i"
+      }
+    ]
+  },
+  "mappings": [
+    {
+      "type": "file_count",
+      "countId": "css",
+      "maxScore": 1,
+      "msg": "Part 1: a home page style sheet (home.css) besides site.css",
+      "cell": "C7",
+      "commentCell": "E7"
+    },
+    {
+      "type": "feature",
+      "featureId": "background_image",
+      "maxScore": 3,
+      "msg": "Part 1: background image",
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "type": "feature",
+      "featureId": "body_fixed_width",
+      "maxScore": 2,
+      "msg": "Part 1: fixed width for the body",
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "type": "feature",
+      "featureId": "float_right",
+      "maxScore": 5,
+      "msg": "Part 1: figure floated right",
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "type": "feature",
+      "featureId": "clear_float",
+      "maxScore": 2,
+      "msg": "Part 1: float cleared",
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "type": "css_validate",
+      "tolerance": 3,
+      "maxScore": 2,
+      "msg": "Part 1: CSS syntax (CSS is valid)",
+      "cell": "C12",
+      "commentCell": "E12"
+    },
+    {
+      "type": "feature",
+      "featureId": "pages_with_nav",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 6,
+      "msg": "Part 2: navigation links on each page (home page and three reviews)",
+      "cell": "C17",
+      "commentCell": "E17"
+    },
+    {
+      "type": "feature",
+      "featureId": "figure_padding",
+      "maxScore": 1,
+      "msg": "Part 2: padding on a figure",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "feature",
+      "featureId": "figure_border",
+      "maxScore": 1,
+      "msg": "Part 2: visible border on a figure",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "feature",
+      "featureId": "figure_margin",
+      "maxScore": 1,
+      "msg": "Part 2: margin on a figure",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "feature",
+      "featureId": "figure_rounded",
+      "maxScore": 3,
+      "msg": "Part 2: rounded corners on a figure",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "type": "feature",
+      "featureId": "relative_offset",
+      "maxScore": 3,
+      "msg": "Part 2: figure moved with relative positioning",
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "type": "feature",
+      "featureId": "header_background_image",
+      "maxScore": 4,
+      "msg": "Part 2: background image for the headers",
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "type": "feature",
+      "featureId": "h1_z_index",
+      "maxScore": 3,
+      "msg": "Part 2: z-index puts the h1 on top",
+      "cell": "C22",
+      "commentCell": "E22"
+    },
+    {
+      "type": "css_validate",
+      "tolerance": 3,
+      "maxScore": 2,
+      "msg": "Part 2: CSS is valid",
+      "cell": "C23",
+      "commentCell": "E23"
+    },
+    {
+      "type": "html_validate",
+      "tolerance": 3,
+      "maxScore": 1,
+      "msg": "Part 2: HTML is valid",
+      "cell": "C23",
+      "commentCell": "E23"
+    },
+    {
+      "type": "manual",
+      "maxScore": 3,
+      "msg": "Correct URL on citstudent (checked by hand)",
+      "cell": "C27",
+      "commentCell": "E27"
+    },
+    {
+      "type": "manual",
+      "maxScore": 7,
+      "msg": "Pages load correctly (checked by hand)",
+      "cell": "C28",
+      "commentCell": "E28"
+    }
+  ],
+  "validate": {
+    "htmlRules": {
+      "no-inline-style": "off",
+      "attr-quotes": "off",
+      "element-case": "off",
+      "no-implicit-button-type": "off",
+      "wcag/h63": "off",
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
+    }
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1"
+}

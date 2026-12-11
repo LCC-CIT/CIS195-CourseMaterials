@@ -1,144 +1,98 @@
 {
-  "titleText": "CIS 195 Lab 6: Page Layout",
-  "textReport": true,
+  "rubricName": "../../docs/Labs/Lab06/Lab6Rubric-CIS195.ods",
+  "titleText": "Lab 6: CSS Grid and Flexbox",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
-      {
-        "id": "header",
-        "selector": "header",
-        "description": "page header"
-      },
-      {
-        "id": "footer",
-        "selector": "footer",
-        "description": "page footer"
-      },
-      {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
-      },
-      {
-        "id": "links",
-        "selector": "a",
-        "description": "hyperlink"
-      },
-      {
-        "id": "external_css",
-        "selector": "link[href][rel='stylesheet']",
-        "description": "external style sheet link"
-      }
-    ],
-    "requiredCssSelectors": [
-      "footer",
-      "nav",
-      "header"
+      { "id": "header", "selector": "header", "description": "header element" },
+      { "id": "nav", "selector": "nav", "description": "nav element" },
+      { "id": "main", "selector": "main", "description": "main element" },
+      { "id": "aside_or_section", "selector": "aside, section, article", "description": "aside, section or article element" },
+      { "id": "footer", "selector": "footer", "description": "footer element" }
     ],
     "requiredCssProperties": [
-      "grid-template-areas",
-      "grid-area",
       "display: grid",
-      "display: flex",
-      "flex-direction",
-      "align-items",
-      "justify-content"
-    ],
-    "fileCounts": [
-      {
-        "id": "html",
-        "pattern": "\\.html?$",
-        "min": 4
-      },
-      {
-        "id": "css",
-        "pattern": "\\.css$",
-        "min": 2
-      }
+      "grid-template-areas"
     ]
   },
   "analysis": {
     "features": [
       {
-        "id": "head_comment",
-        "regex": "<head>[\\s\\S]*<!--",
-        "fileRegex": "\\.html?$"
+        "id": "grid_area",
+        "regex": "(?<![\\w-])grid-area\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "nav_flex",
+        "regex": "(?<![\\w.#-])nav(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "nav_align",
+        "regex": "(?<![\\w.#-])nav(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "header_flex",
+        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "header_column",
+        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*flex-(direction|flow)\\s*:\\s*column",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "header_align",
+        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "footer_flex",
+        "regex": "(?<![\\w.#-])footer(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "footer_align",
+        "regex": "(?<![\\w.#-])footer(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
       }
     ]
   },
   "mappings": [
-    {
-      "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required HTML elements present"
-    },
-    {
-      "type": "css_selector_check",
-      "maxScore": 1,
-      "msg": "Layout selectors styled (footer/nav/header — optional in original rubric)"
-    },
-    {
-      "type": "css_property_check",
-      "properties": [
-        "grid-template-areas",
-        "grid-area",
-        "display: grid"
-      ],
-      "maxScore": 1,
-      "msg": "CSS grid layout used"
-    },
-    {
-      "type": "css_property_check",
-      "properties": [
-        "display: flex",
-        "flex-direction",
-        "align-items",
-        "justify-content"
-      ],
-      "maxScore": 1,
-      "msg": "Flexbox layout used (align-items/justify-content optional in original rubric)"
-    },
-    {
-      "type": "file_count",
-      "countId": "html",
-      "maxScore": 1,
-      "msg": "At least 4 HTML files"
-    },
-    {
-      "type": "file_count",
-      "countId": "css",
-      "maxScore": 1,
-      "msg": "At least 2 CSS files"
-    },
-    {
-      "type": "path_exists",
-      "pathPattern": "index.htm",
-      "maxScore": 1,
-      "msg": "Home page named index.html"
-    },
-    {
-      "type": "feature",
-      "featureId": "head_comment",
-      "maxScore": 1,
-      "msg": "Comment in the head section"
-    },
-    {
-      "type": "html_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "HTML is valid"
-    },
-    {
-      "type": "css_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "CSS is valid"
-    },
-    {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "File/folder names are web-safe"
-    }
+    { "type": "css_property_check", "properties": ["display: grid"], "maxScore": 2, "msg": "Part 1: grid container", "cell": "C8", "commentCell": "E8" },
+    { "type": "css_property_check", "properties": ["grid-template-areas"], "maxScore": 3, "msg": "Part 1: grid-template-areas property", "cell": "C9", "commentCell": "E9" },
+    { "type": "feature", "featureId": "grid_area", "minCount": 4, "scoring": "proportional", "maxScore": 5, "msg": "Part 1: grid-area properties (4 or more)", "cell": "C10", "commentCell": "E10" },
+    { "type": "element_check", "ids": ["header", "nav", "main", "aside_or_section", "footer"], "maxScore": 6, "msg": "Part 1: HTML structural elements", "cell": "C12", "commentCell": "E12" },
+    { "type": "html_validate", "maxScore": 1, "tolerance": 3, "msg": "Part 1: HTML is valid", "cell": "C13", "commentCell": "E13" },
+    { "type": "css_validate", "maxScore": 1, "tolerance": 3, "msg": "Part 1: CSS is valid", "cell": "C13", "commentCell": "E13" },
+    { "type": "feature", "featureId": "nav_flex", "maxScore": 3, "msg": "Part 2: nav bar is a flex container", "cell": "C18", "commentCell": "E18" },
+    { "type": "feature", "featureId": "nav_align", "maxScore": 2, "msg": "Part 2: nav bar spacing and alignment", "cell": "C18", "commentCell": "E18" },
+    { "type": "feature", "featureId": "header_flex", "maxScore": 2, "msg": "Part 2: header is a flex container", "cell": "C19", "commentCell": "E19" },
+    { "type": "feature", "featureId": "header_column", "maxScore": 2, "msg": "Part 2: header items stacked (flex-direction: column)", "cell": "C19", "commentCell": "E19" },
+    { "type": "feature", "featureId": "header_align", "maxScore": 1, "msg": "Part 2: header spacing and alignment", "cell": "C19", "commentCell": "E19" },
+    { "type": "feature", "featureId": "footer_flex", "maxScore": 3, "msg": "Part 2: footer is a flex container", "cell": "C20", "commentCell": "E20" },
+    { "type": "feature", "featureId": "footer_align", "maxScore": 2, "msg": "Part 2: footer spacing and alignment", "cell": "C20", "commentCell": "E20" },
+    { "type": "css_validate", "maxScore": 2, "tolerance": 3, "msg": "Part 2: CSS is valid", "cell": "C21", "commentCell": "E21" },
+    { "type": "manual", "maxScore": 2, "msg": "Correct URL on citstudent (checked by hand)", "cell": "C25", "commentCell": "E25" },
+    { "type": "manual", "maxScore": 3, "msg": "All links work and pages load (checked by hand)", "cell": "C26", "commentCell": "E26" }
   ],
   "validate": {
     "htmlRules": {
@@ -146,7 +100,11 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
-  }
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1"
 }

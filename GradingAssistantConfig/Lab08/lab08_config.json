@@ -1,97 +1,47 @@
 {
-  "titleText": "CIS 195 Lab 8: Forms",
-  "textReport": true,
+  "rubricName": "../../docs/Labs/Lab08/Lab8Rubric-CIS195.ods",
+  "titleText": "Lab 8: Multimedia",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
+      { "id": "audio", "selector": "audio", "description": "audio element" },
+      { "id": "audio_source", "selector": "audio[src], audio source[src]", "description": "audio source file" },
+      { "id": "video", "selector": "video", "description": "video element" },
+      { "id": "video_source", "selector": "video[src], video source[src]", "description": "video source file" },
+      { "id": "iframe", "selector": "iframe", "description": "iframe element" },
+      { "id": "iframe_own_page", "selector": "iframe[src*='.htm' i]", "description": "iframe showing your own HTML page" },
+      { "id": "audio_controls", "selector": "audio[controls]:not([autoplay])", "description": "audio with controls and no autoplay" },
+      { "id": "video_controls", "selector": "video[controls]:not([autoplay])", "description": "video with controls and no autoplay" },
+      { "id": "iframe_title", "selector": "iframe[title]:not([title=''])", "description": "iframe with a title" }
+    ]
+  },
+  "analysis": {
+    "features": [
       {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
+        "id": "head_comment",
+        "regex": "<head[\\s>](?:(?!</head>)[\\s\\S])*?<!--",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
       },
       {
-        "id": "header",
-        "selector": "header",
-        "description": "page header"
-      },
-      {
-        "id": "h1",
-        "selector": "h1",
-        "description": "main heading"
-      },
-      {
-        "id": "input_name_id",
-        "selector": "input[name][id]",
-        "description": "input with name and id"
-      },
-      {
-        "id": "input_tel",
-        "selector": "input[type='tel']",
-        "description": "telephone input"
-      },
-      {
-        "id": "input_submit",
-        "selector": "input[type='submit']",
-        "description": "submit button"
-      },
-      {
-        "id": "textarea",
-        "selector": "textarea",
-        "description": "text area"
-      },
-      {
-        "id": "fieldset",
-        "selector": "fieldset",
-        "description": "fieldset"
-      },
-      {
-        "id": "legend",
-        "selector": "legend",
-        "description": "fieldset legend"
-      },
-      {
-        "id": "label_for",
-        "selector": "label[for]",
-        "description": "label with for attribute"
-      },
-      {
-        "id": "footer",
-        "selector": "footer",
-        "description": "page footer"
+        "id": "comments",
+        "regex": "<!--",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
       }
-    ],
-    "requiredCssProperties": [
-      "background-color"
     ]
   },
   "mappings": [
-    {
-      "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required form elements present"
-    },
-    {
-      "type": "css_property_check",
-      "maxScore": 1,
-      "msg": "Required CSS properties used"
-    },
-    {
-      "type": "html_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "HTML is valid"
-    },
-    {
-      "type": "css_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "CSS is valid"
-    },
-    {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "File/folder names are web-safe"
-    }
+    { "type": "element_check", "ids": ["audio", "audio_source"], "maxScore": 8, "msg": "Audio element and source", "cell": "C6", "commentCell": "E6" },
+    { "type": "element_check", "ids": ["video", "video_source"], "maxScore": 8, "msg": "Video element and source", "cell": "C7", "commentCell": "E7" },
+    { "type": "element_check", "ids": ["iframe", "iframe_own_page"], "maxScore": 8, "msg": "iframe and content source", "cell": "C8", "commentCell": "E8" },
+    { "type": "element_check", "ids": ["audio_controls", "video_controls", "iframe_title"], "maxScore": 6, "msg": "Accessibility: controls, no autoplay, iframe title", "cell": "C9", "commentCell": "E9" },
+    { "type": "feature", "featureId": "head_comment", "maxScore": 1, "msg": "Developer name comment in the head", "cell": "C10", "commentCell": "E10" },
+    { "type": "feature", "featureId": "comments", "minCount": 2, "maxScore": 1, "msg": "Two or more comments", "cell": "C10", "commentCell": "E10" },
+    { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and best practices (HTML is valid)", "cell": "C11", "commentCell": "E11" },
+    { "type": "manual", "maxScore": 5, "msg": "Published to a web server (checked by hand)", "cell": "C12", "commentCell": "E12" }
   ],
   "validate": {
     "htmlRules": {
@@ -99,7 +49,11 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
-  }
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1"
 }

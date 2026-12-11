@@ -1,109 +1,68 @@
 {
-  "titleText": "CIS 195 Lab 7: Tables",
-  "textReport": true,
+  "rubricName": "../../docs/Labs/Lab07/Lab7Rubric-CIS195.ods",
+  "titleText": "Lab 7: HTML Forms",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
+      { "id": "header_heading", "selector": "header :is(h1, h2, h3)", "description": "heading in the page header" },
+      { "id": "name_input", "selector": "input:is([name*='name' i], [id*='name' i])", "description": "name input" },
+      { "id": "email_input", "selector": "input:is([type='email' i], [name*='email' i], [id*='email' i])", "description": "e-mail address input" },
+      { "id": "address_input", "selector": ":is(input, textarea):is([name*='addr' i], [id*='addr' i], [name*='street' i], [id*='street' i], [name*='city' i], [id*='city' i]):not([type='email' i]):not([name*='email' i]):not([id*='email' i])", "description": "mailing address input" },
+      { "id": "phone_input", "selector": "input:is([type='tel' i], [name*='phone' i], [id*='phone' i])", "description": "phone number input" },
+      { "id": "textarea", "selector": "form textarea", "description": "text area" },
+      { "id": "fieldsets", "selector": "fieldset", "minCount": 2, "description": "two field sets" },
+      { "id": "legends", "selector": "fieldset > legend", "minCount": 2, "description": "a legend in each field set" },
+      { "id": "footer", "selector": "footer", "description": "page footer" }
+    ]
+  },
+  "analysis": {
+    "features": [
       {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
+        "id": "labels",
+        "regex": "<label[\\s>]",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
       },
       {
-        "id": "table",
-        "selector": "table",
-        "description": "table"
+        "id": "form_background",
+        "match": {
+          "anyOf": [
+            { "regex": "(?<![\\w.#-])form(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:", "flags": "i" },
+            { "regex": "<form\\b[^>]*style\\s*=\\s*[\"'][^\"']*background", "flags": "i" }
+          ]
+        },
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
       },
       {
-        "id": "tr",
-        "selector": "tr",
-        "description": "table row"
-      },
-      {
-        "id": "th",
-        "selector": "th",
-        "description": "table header cell"
-      },
-      {
-        "id": "td",
-        "selector": "td",
-        "description": "table data cell"
-      },
-      {
-        "id": "caption",
-        "selector": "caption",
-        "description": "table caption"
-      },
-      {
-        "id": "rowspan",
-        "selector": "td[rowspan]",
-        "description": "cell spanning rows"
-      },
-      {
-        "id": "colspan",
-        "selector": "td[colspan]",
-        "description": "cell spanning columns"
-      },
-      {
-        "id": "thead",
-        "selector": "thead",
-        "description": "table head section"
-      },
-      {
-        "id": "tbody",
-        "selector": "tbody",
-        "description": "table body section"
-      },
-      {
-        "id": "tfoot",
-        "selector": "tfoot",
-        "description": "table foot section"
-      },
-      {
-        "id": "colgroup",
-        "selector": "colgroup",
-        "description": "column group"
-      },
-      {
-        "id": "col",
-        "selector": "col",
-        "description": "column definition"
+        "id": "field_background",
+        "match": {
+          "anyOf": [
+            { "regex": "(?<![\\w.#-])(input|textarea|select|fieldset)(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:", "flags": "i" },
+            { "regex": "<(input|textarea|fieldset)\\b[^>]*style\\s*=\\s*[\"'][^\"']*background", "flags": "i" }
+          ]
+        },
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
       }
-    ],
-    "requiredCssProperties": [
-      "border",
-      "background-color",
-      "text-align"
     ]
   },
   "mappings": [
-    {
-      "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required table elements present"
-    },
-    {
-      "type": "css_property_check",
-      "maxScore": 1,
-      "msg": "Table styling properties used"
-    },
-    {
-      "type": "html_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "HTML is valid"
-    },
-    {
-      "type": "css_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "CSS is valid"
-    },
-    {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "File/folder names are web-safe"
-    }
+    { "type": "element_check", "ids": ["header_heading"], "maxScore": 1, "msg": "Heading in the page header", "cell": "C7", "commentCell": "E7" },
+    { "type": "element_check", "ids": ["name_input"], "maxScore": 3, "msg": "Name input", "cell": "C9", "commentCell": "E9" },
+    { "type": "element_check", "ids": ["email_input"], "maxScore": 3, "msg": "E-mail address input", "cell": "C10", "commentCell": "E10" },
+    { "type": "element_check", "ids": ["address_input"], "maxScore": 3, "msg": "Mailing address input", "cell": "C11", "commentCell": "E11" },
+    { "type": "element_check", "ids": ["phone_input"], "maxScore": 3, "msg": "Phone number input", "cell": "C12", "commentCell": "E12" },
+    { "type": "element_check", "ids": ["textarea"], "maxScore": 4, "msg": "Text area", "cell": "C13", "commentCell": "E13" },
+    { "type": "element_check", "ids": ["fieldsets", "legends"], "maxScore": 5, "msg": "Two field sets and legends", "cell": "C14", "commentCell": "E14" },
+    { "type": "feature", "featureId": "labels", "minCount": 5, "scoring": "proportional", "maxScore": 5, "msg": "Labels for the input elements (5 or more)", "cell": "C15", "commentCell": "E15" },
+    { "type": "element_check", "ids": ["footer"], "maxScore": 1, "msg": "Page footer", "cell": "C16", "commentCell": "E16" },
+    { "type": "feature", "featureId": "form_background", "maxScore": 2, "msg": "Form background color", "cell": "C18", "commentCell": "E18" },
+    { "type": "feature", "featureId": "field_background", "maxScore": 3, "msg": "Field background color (check that it's a different color)", "cell": "C19", "commentCell": "E19" },
+    { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and style (HTML is valid)", "cell": "C20", "commentCell": "E20" },
+    { "type": "manual", "maxScore": 4, "msg": "Published to a web server (checked by hand)", "cell": "C21", "commentCell": "E21" }
   ],
   "validate": {
     "htmlRules": {
@@ -111,7 +70,12 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "prefer-button": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
     }
-  }
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1"
 }

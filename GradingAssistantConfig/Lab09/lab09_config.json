@@ -1,0 +1,120 @@
+{
+  "rubricName": "../../docs/Labs/Lab09/Lab9Rubric-CIS195.ods",
+  "titleText": "Lab 9: Tables",
+  "language": "html",
+  "runtimeCheck": "none",
+  "webContent": {
+    "requiredElements": [
+      { "id": "five_columns", "selector": "tr:has(> :is(th, td):nth-child(5))", "description": "a row with five or more columns" },
+      { "id": "heading_row", "selector": "tr:has(> th:nth-child(5))", "description": "a row of five or more headings" },
+      { "id": "three_data_rows", "selector": "tr:has(> td) ~ tr:has(> td) ~ tr:has(> td)", "description": "three or more rows of data" },
+      { "id": "caption_one", "selector": "table > caption", "description": "table caption" },
+      { "id": "thead_seven_th", "selector": "thead tr:has(> th:nth-child(7))", "description": "a thead row with seven th elements" },
+      { "id": "rowspan", "selector": "td[rowspan]:not([rowspan='1'])", "description": "an event in a rowspan" },
+      { "id": "colspans", "selector": "tbody td[colspan]:not([colspan='1'])", "minCount": 2, "description": "two events in colspans" },
+      { "id": "tfoot_colspan", "selector": "tfoot td[colspan]", "description": "a tfoot row using colspan" },
+      { "id": "caption_both", "selector": "table > caption", "minCount": 2, "description": "a caption on both tables" },
+      { "id": "colgroup", "selector": "colgroup", "description": "colgroup element" }
+    ]
+  },
+  "analysis": {
+    "features": [
+      {
+        "id": "cell_borders",
+        "match": {
+          "anyOf": [
+            { "regex": "(?<![\\w.#-])(td|th)(?![\\w-])[^{}<;]*\\{[^}]*border(-[a-z]+)?\\s*:", "flags": "i" },
+            { "regex": "<table\\b[^>]*\\sborder\\s*=\\s*[\"']?[1-9]", "flags": "i" }
+          ]
+        },
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "tbody_tag",
+        "regex": "<tbody[\\s>]",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "day_numbers",
+        "regex": "<td\\b[^>]*>\\s*(?:<[^>]+>\\s*)*\\d{1,2}(?![\\d:])",
+        "flags": "i",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "column_styling",
+        "match": {
+          "anyOf": [
+            { "regex": "<col(group)?\\b[^>]*\\s(style|class|id)\\s*=", "flags": "i" },
+            { "regex": "(?<![\\w.#-])col(group)?(?![\\w-])[^{}<;]*\\{", "flags": "i" },
+            { "regex": "nth-(child|of-type)\\([^)]*\\)[^{}<;]*\\{", "flags": "i" }
+          ]
+        },
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "css_border",
+        "regex": "(?<![\\w-])border(-[a-z]+)?\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "css_background",
+        "regex": "(?<![\\w-])background(-color)?\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      },
+      {
+        "id": "css_text",
+        "regex": "(?<![\\w-])(font(-[a-z]+)?|text-[a-z]+|color|letter-spacing|line-height|word-spacing)\\s*:",
+        "flags": "i",
+        "fileRegex": "\\.(css|html?)$",
+        "fileFlags": "i"
+      }
+    ]
+  },
+  "mappings": [
+    { "type": "element_check", "ids": ["five_columns"], "maxScore": 1, "msg": "Part 1: a column for each day (at least 5)", "cell": "C7", "commentCell": "E7" },
+    { "type": "element_check", "ids": ["heading_row"], "maxScore": 2, "msg": "Part 1: a row of headings", "cell": "C8", "commentCell": "E8" },
+    { "type": "element_check", "ids": ["three_data_rows"], "maxScore": 3, "msg": "Part 1: at least three rows of data", "cell": "C9", "commentCell": "E9" },
+    { "type": "feature", "featureId": "cell_borders", "maxScore": 2, "msg": "Part 1: borders around all cells", "cell": "C10", "commentCell": "E10" },
+    { "type": "manual", "maxScore": 2, "msg": "Part 1: 2+ events per day on different rows (checked by hand)", "cell": "C11", "commentCell": "E11" },
+    { "type": "element_check", "ids": ["caption_one"], "maxScore": 1, "msg": "Part 1: a table caption", "cell": "C12", "commentCell": "E12" },
+    { "type": "html_validate", "maxScore": 1, "tolerance": 3, "msg": "Part 1: syntax and style (HTML is valid)", "cell": "C13", "commentCell": "E13" },
+    { "type": "element_check", "ids": ["thead_seven_th"], "maxScore": 1, "msg": "Part 2: a header with 7 th elements", "cell": "C17", "commentCell": "E17" },
+    { "type": "feature", "featureId": "tbody_tag", "maxScore": 1, "msg": "Part 2: a tbody element", "cell": "C18", "commentCell": "E18" },
+    { "type": "feature", "featureId": "day_numbers", "minCount": 20, "scoring": "proportional", "maxScore": 2, "msg": "Part 2: day-of-the-month numbers in the cells", "cell": "C19", "commentCell": "E19" },
+    { "type": "manual", "maxScore": 2, "msg": "Part 2: eight events, each on a different day (checked by hand)", "cell": "C20", "commentCell": "E20" },
+    { "type": "element_check", "ids": ["rowspan"], "maxScore": 3, "msg": "Part 2: one event in a rowspan", "cell": "C21", "commentCell": "E21" },
+    { "type": "element_check", "ids": ["colspans"], "maxScore": 3, "msg": "Part 2: two events in colspans", "cell": "C22", "commentCell": "E22" },
+    { "type": "element_check", "ids": ["tfoot_colspan"], "maxScore": 1, "msg": "Part 2: a footer using colspan", "cell": "C23", "commentCell": "E23" },
+    { "type": "element_check", "ids": ["caption_both"], "maxScore": 1, "msg": "Part 2: a caption", "cell": "C24", "commentCell": "E24" },
+    { "type": "element_check", "ids": ["colgroup"], "maxScore": 3, "msg": "Part 2: a colgroup element", "cell": "C25", "commentCell": "E25" },
+    { "type": "feature", "featureId": "column_styling", "maxScore": 1, "msg": "Part 2: CSS styling for a column", "cell": "C26", "commentCell": "E26" },
+    { "type": "feature", "featureId": "css_border", "maxScore": 1, "msg": "Part 2: CSS sets the borders", "cell": "C27", "commentCell": "E27" },
+    { "type": "feature", "featureId": "css_background", "maxScore": 1, "msg": "Part 2: CSS sets a background color", "cell": "C28", "commentCell": "E28" },
+    { "type": "feature", "featureId": "css_text", "maxScore": 1, "msg": "Part 2: CSS sets a text property", "cell": "C29", "commentCell": "E29" },
+    { "type": "html_validate", "maxScore": 2, "tolerance": 3, "msg": "Part 2: syntax and style (HTML is valid)", "cell": "C30", "commentCell": "E30" },
+    { "type": "manual", "maxScore": 5, "msg": "Published to a web server (checked by hand)", "cell": "C33", "commentCell": "E33" }
+  ],
+  "validate": {
+    "htmlRules": {
+      "no-inline-style": "off",
+      "attr-quotes": "off",
+      "element-case": "off",
+      "no-implicit-button-type": "off",
+      "wcag/h63": "off",
+      "prefer-tbody": "off",
+      "no-raw-characters": ["error", { "relaxed": true }]
+    }
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "graderCell": "E1"
+}
