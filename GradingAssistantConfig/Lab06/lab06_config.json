@@ -27,49 +27,49 @@
       },
       {
         "id": "nav_flex",
-        "regex": "(?<![\\w.#-])nav(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "regex": "((?<![\\w.#-])nav(?![\\w-])|[.#][\\w-]*(?<!ca)nav[\\w-]*)[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "nav_align",
-        "regex": "(?<![\\w.#-])nav(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "regex": "((?<![\\w.#-])nav(?![\\w-])|[.#][\\w-]*(?<!ca)nav[\\w-]*)[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "header_flex",
-        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "regex": "((?<![\\w.#-])header(?![\\w-])|[.#][\\w-]*header[\\w-]*)[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "header_column",
-        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*flex-(direction|flow)\\s*:\\s*column",
+        "regex": "((?<![\\w.#-])header(?![\\w-])|[.#][\\w-]*header[\\w-]*)[^{}<;]*\\{[^}]*flex-(direction|flow)\\s*:\\s*column",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "header_align",
-        "regex": "(?<![\\w.#-])header(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "regex": "((?<![\\w.#-])header(?![\\w-])|[.#][\\w-]*header[\\w-]*)[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "footer_flex",
-        "regex": "(?<![\\w.#-])footer(?![\\w-])[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
+        "regex": "((?<![\\w.#-])footer(?![\\w-])|[.#][\\w-]*footer[\\w-]*)[^{}<;]*\\{[^}]*display\\s*:\\s*(inline-)?flex",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
       },
       {
         "id": "footer_align",
-        "regex": "(?<![\\w.#-])footer(?![\\w-])[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
+        "regex": "((?<![\\w.#-])footer(?![\\w-])|[.#][\\w-]*footer[\\w-]*)[^{}<;]*\\{[^}]*(justify-content|align-items|gap)\\s*:",
         "flags": "i",
         "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i"
@@ -105,7 +105,8 @@
     }
   },
   "canvas": {
-    "assignmentId": 151607
+    "assignmentId": 151607,
+    "allAttempts": true
   },
   "titleCell": "A1",
   "summaryCell": "A2",

@@ -262,7 +262,8 @@
     }
   },
   "canvas": {
-    "assignmentId": 151606
+    "assignmentId": 151606,
+    "allAttempts": true
   },
   "titleCell": "A1",
   "summaryCell": "A2",

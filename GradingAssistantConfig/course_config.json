@@ -2,5 +2,10 @@
   "courseName": "CIS195",
   "courseCode": "CIS195",
   "rubricPrefix": "CIS195",
-  "canvasCourseId": 3878
+  "canvasCourseId": 3878,
+  "defaults": {
+    "siteDownload": {
+      "urlType": "citstudent"
+    }
+  }
 }

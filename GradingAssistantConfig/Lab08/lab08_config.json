@@ -54,7 +54,8 @@
     }
   },
   "canvas": {
-    "assignmentId": 151609
+    "assignmentId": 151609,
+    "allAttempts": true
   },
   "titleCell": "A1",
   "summaryCell": "A2",
