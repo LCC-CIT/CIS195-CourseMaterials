@@ -112,7 +112,7 @@
     {
       "type": "feature",
       "featureId": "background_image",
-      "maxScore": 3,
+      "maxScore": 2,
       "msg": "Part 1: background image",
       "cell": "C8",
       "commentCell": "E8"
@@ -128,7 +128,7 @@
     {
       "type": "feature",
       "featureId": "float_right",
-      "maxScore": 5,
+      "maxScore": 4,
       "msg": "Part 1: figure floated right",
       "cell": "C10",
       "commentCell": "E10"
@@ -136,7 +136,7 @@
     {
       "type": "feature",
       "featureId": "clear_float",
-      "maxScore": 2,
+      "maxScore": 1,
       "msg": "Part 1: float cleared",
       "cell": "C11",
       "commentCell": "E11"
@@ -154,7 +154,7 @@
       "featureId": "pages_with_nav",
       "minCount": 4,
       "scoring": "proportional",
-      "maxScore": 6,
+      "maxScore": 5,
       "msg": "Part 2: navigation links on each page (home page and three reviews)",
       "cell": "C17",
       "commentCell": "E17"
@@ -162,7 +162,7 @@
     {
       "type": "feature",
       "featureId": "figure_padding",
-      "maxScore": 1,
+      "maxScore": 0.5,
       "msg": "Part 2: padding on a figure",
       "cell": "C18",
       "commentCell": "E18"
@@ -178,7 +178,7 @@
     {
       "type": "feature",
       "featureId": "figure_margin",
-      "maxScore": 1,
+      "maxScore": 0.5,
       "msg": "Part 2: margin on a figure",
       "cell": "C18",
       "commentCell": "E18"
@@ -186,7 +186,7 @@
     {
       "type": "feature",
       "featureId": "figure_rounded",
-      "maxScore": 3,
+      "maxScore": 2,
       "msg": "Part 2: rounded corners on a figure",
       "cell": "C19",
       "commentCell": "E19"
@@ -202,7 +202,7 @@
     {
       "type": "feature",
       "featureId": "header_background_image",
-      "maxScore": 4,
+      "maxScore": 2,
       "msg": "Part 2: background image for the headers",
       "cell": "C21",
       "commentCell": "E21"
@@ -210,7 +210,7 @@
     {
       "type": "feature",
       "featureId": "h1_z_index",
-      "maxScore": 3,
+      "maxScore": 2,
       "msg": "Part 2: z-index puts the h1 on top",
       "cell": "C22",
       "commentCell": "E22"
@@ -218,7 +218,7 @@
     {
       "type": "css_validate",
       "tolerance": 3,
-      "maxScore": 2,
+      "maxScore": 1,
       "msg": "Part 2: CSS is valid",
       "cell": "C23",
       "commentCell": "E23"
