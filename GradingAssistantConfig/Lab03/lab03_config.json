@@ -70,11 +70,21 @@
         "id": "linked_pages",
         "regex": "<html[\\s>]",
         "flags": "i",
-        "fileRegex": "^(?!(.*/)?index\\.html?$).*\\.html?$",
+        "fileRegex": "/(?![^/]*part[\\s_-]*(?:0?\\d|one|two)[^/]*/[^/]+$)[^/]+/[^/]+\\.html?$",
         "fileFlags": "i"
       }
     ]
   },
+  "parts": [
+    {
+      "id": "part1",
+      "folderPattern": "part[\\s_-]*(0?1|one)(?!\\d)"
+    },
+    {
+      "id": "part2",
+      "folderPattern": "part[\\s_-]*(0?2|two)(?!\\d)"
+    }
+  ],
   "mappings": [
     {
       "type": "element_check",
@@ -116,7 +126,8 @@
       "tolerance": 3,
       "msg": "Part 1: code quality (HTML is valid)",
       "cell": "C12",
-      "commentCell": "E12"
+      "commentCell": "E12",
+      "partId": "part1"
     },
     {
       "type": "element_check",
@@ -166,7 +177,8 @@
       "tolerance": 3,
       "msg": "Part 2: code quality (HTML is valid)",
       "cell": "C22",
-      "commentCell": "E22"
+      "commentCell": "E22",
+      "partId": "part2"
     },
     {
       "type": "name_check",
@@ -183,7 +195,9 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": ["error", { "relaxed": true }],
+      "doctype-style": "off",
+      "void-style": "off"
     }
   },
   "canvas": {
@@ -192,6 +206,9 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
+  "summaryComments": {
+    "cells": ["A29", "A30", "A31", "A32"]
+  },
   "graderCell": "E1",
   "calibration": {
     "solution": "../../../CIS195-LabSolutions/Lab03"
