@@ -91,8 +91,8 @@
     { "type": "feature", "featureId": "footer_flex", "maxScore": 3, "msg": "Part 2: footer is a flex container", "cell": "C20", "commentCell": "E20" },
     { "type": "feature", "featureId": "footer_align", "maxScore": 2, "msg": "Part 2: footer spacing and alignment", "cell": "C20", "commentCell": "E20" },
     { "type": "css_validate", "maxScore": 2, "tolerance": 3, "msg": "Part 2: CSS is valid", "cell": "C21", "commentCell": "E21" },
-    { "type": "manual", "maxScore": 2, "msg": "Correct URL on citstudent (checked by hand)", "cell": "C25", "commentCell": "E25" },
-    { "type": "manual", "maxScore": 3, "msg": "All links work and pages load (checked by hand)", "cell": "C26", "commentCell": "E26" }
+    { "type": "site_check", "aspect": "link", "maxScore": 2, "msg": "Correct URL on citstudent", "cell": "C25", "commentCell": "E25" },
+    { "type": "site_check", "aspect": "pages", "maxScore": 3, "msg": "All links work and pages load", "cell": "C26", "commentCell": "E26" }
   ],
   "validate": {
     "htmlRules": {

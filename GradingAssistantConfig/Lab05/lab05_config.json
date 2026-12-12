@@ -232,16 +232,18 @@
       "commentCell": "E23"
     },
     {
-      "type": "manual",
+      "type": "site_check",
+      "aspect": "link",
       "maxScore": 3,
-      "msg": "Correct URL on citstudent (checked by hand)",
+      "msg": "Correct URL on citstudent",
       "cell": "C27",
       "commentCell": "E27"
     },
     {
-      "type": "manual",
+      "type": "site_check",
+      "aspect": "pages",
       "maxScore": 7,
-      "msg": "Pages load correctly (checked by hand)",
+      "msg": "Pages load correctly",
       "cell": "C28",
       "commentCell": "E28"
     }

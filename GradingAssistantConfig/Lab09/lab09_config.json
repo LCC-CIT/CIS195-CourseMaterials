@@ -101,7 +101,7 @@
     { "type": "feature", "featureId": "css_background", "maxScore": 1, "msg": "Part 2: CSS sets a background color", "cell": "C28", "commentCell": "E28" },
     { "type": "feature", "featureId": "css_text", "maxScore": 1, "msg": "Part 2: CSS sets a text property", "cell": "C29", "commentCell": "E29" },
     { "type": "html_validate", "maxScore": 2, "tolerance": 3, "msg": "Part 2: syntax and style (HTML is valid)", "cell": "C30", "commentCell": "E30" },
-    { "type": "manual", "maxScore": 5, "msg": "Published to a web server (checked by hand)", "cell": "C33", "commentCell": "E33" }
+    { "type": "site_check", "aspect": "link", "maxScore": 5, "msg": "Published to a web server", "cell": "C33", "commentCell": "E33" }
   ],
   "validate": {
     "htmlRules": {

@@ -62,7 +62,7 @@
     { "type": "feature", "featureId": "form_background", "maxScore": 2, "msg": "Form background color", "cell": "C18", "commentCell": "E18" },
     { "type": "feature", "featureId": "field_background", "maxScore": 3, "msg": "Field background color (check that it's a different color)", "cell": "C19", "commentCell": "E19" },
     { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and style (HTML is valid)", "cell": "C20", "commentCell": "E20" },
-    { "type": "manual", "maxScore": 4, "msg": "Published to a web server (checked by hand)", "cell": "C21", "commentCell": "E21" }
+    { "type": "site_check", "aspect": "link", "maxScore": 4, "msg": "Published to a web server", "cell": "C21", "commentCell": "E21" }
   ],
   "validate": {
     "htmlRules": {

@@ -41,7 +41,7 @@
     { "type": "feature", "featureId": "head_comment", "maxScore": 1, "msg": "Developer name comment in the head", "cell": "C10", "commentCell": "E10" },
     { "type": "feature", "featureId": "comments", "minCount": 2, "maxScore": 1, "msg": "Two or more comments", "cell": "C10", "commentCell": "E10" },
     { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and best practices (HTML is valid)", "cell": "C11", "commentCell": "E11" },
-    { "type": "manual", "maxScore": 5, "msg": "Published to a web server (checked by hand)", "cell": "C12", "commentCell": "E12" }
+    { "type": "site_check", "aspect": "link", "maxScore": 5, "msg": "Published to a web server", "cell": "C12", "commentCell": "E12" }
   ],
   "validate": {
     "htmlRules": {
