@@ -1,184 +1,389 @@
 {
-  "titleText": "CIS 195 Term Project Web Site",
-  "textReport": true,
+  "rubricName": "../../docs/TermProject/TermProjectRubric-CIS195.ods",
+  "titleText": "Term Project",
+  "language": "html",
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
       {
-        "id": "head",
-        "selector": "head",
-        "description": "head section"
+        "id": "figures",
+        "selector": "figure:has(img)",
+        "minCount": 3,
+        "description": "three figures with images"
       },
       {
-        "id": "title",
-        "selector": "title",
-        "description": "page title"
+        "id": "table_rows",
+        "selector": "tr:has(> :is(th, td) ~ :is(th, td))",
+        "minCount": 2,
+        "description": "two table rows with two or more columns"
       },
       {
-        "id": "external_css",
-        "selector": "link[href][rel='stylesheet']",
-        "description": "external style sheet link"
-      },
-      {
-        "id": "embedded_css",
-        "selector": "style",
-        "description": "embedded style sheet"
-      },
-      {
-        "id": "body",
-        "selector": "body",
-        "description": "body section"
-      },
-      {
-        "id": "header",
-        "selector": "header",
-        "description": "page header"
-      },
-      {
-        "id": "h1",
-        "selector": "h1",
-        "description": "main heading"
-      },
-      {
-        "id": "nav",
-        "selector": "nav",
-        "description": "navigation element"
-      },
-      {
-        "id": "links",
-        "selector": "a",
-        "description": "hyperlink"
-      },
-      {
-        "id": "figure",
-        "selector": "figure",
-        "description": "figure"
-      },
-      {
-        "id": "img",
-        "selector": "img",
-        "description": "image"
-      },
-      {
-        "id": "img_alt",
-        "selector": "img[alt]",
-        "description": "image with alt text"
-      },
-      {
-        "id": "table",
-        "selector": "table",
-        "description": "table"
-      },
-      {
-        "id": "table_th",
+        "id": "table_headings",
         "selector": "table th",
-        "description": "table header cell"
+        "description": "table column headings"
       },
       {
-        "id": "section",
-        "selector": "section",
-        "description": "section element"
-      },
-      {
-        "id": "article",
-        "selector": "article",
-        "description": "article element"
-      },
-      {
-        "id": "footer",
-        "selector": "footer",
-        "description": "page footer"
-      }
-    ],
-    "requiredCssSelectors": [
-      "footer",
-      "nav",
-      "header"
-    ],
-    "fileCounts": [
-      {
-        "id": "html",
-        "pattern": "\\.html?$",
-        "min": 5
-      },
-      {
-        "id": "css",
-        "pattern": "\\.css$",
-        "min": 1
+        "id": "embedded_style",
+        "selector": "head style",
+        "description": "embedded style sheet in a page's head"
       }
     ]
   },
   "analysis": {
     "features": [
       {
-        "id": "head_comment",
-        "regex": "<head>[\\s\\S]*<!--",
-        "fileRegex": "\\.html?$"
+        "id": "pages",
+        "regex": "\\S[\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
       },
       {
-        "id": "copyright",
-        "regex": "\\u00A9|&#169;|&#x000A9;|&copy;",
-        "fileRegex": "\\.html?$"
+        "id": "header_pages",
+        "regex": "<(header|h1)[\\s>][\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "footer_pages",
+        "regex": "<footer[\\s>][\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "nav_pages",
+        "regex": "<nav[\\s>][\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "content_pages",
+        "regex": "<(p|table|img|figure)[\\s>][\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "header_element_pages",
+        "regex": "<header[\\s>][\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "stylesheet_pages",
+        "regex": "<link\\b[^>]*\\bstylesheet\\b[\\s\\S]*",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "semantic_pages",
+        "regex": "^(?=[\\s\\S]*<section[\\s>])(?=[\\s\\S]*<article[\\s>])(?=[\\s\\S]*<header[\\s>])[\\s\\S]+",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "img_no_alt",
+        "regex": "<img\\b(?![^>]*\\balt\\s*=\\s*(?:\"\\s*[^\"\\s]|'\\s*[^'\\s]|[^\"'\\s>]))[^>]*>",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "head_comment",
+        "regex": "<head[\\s>](?:(?!</head>)[\\s\\S])*?<!--",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "comments",
+        "regex": "<!--",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i"
       }
     ]
   },
   "mappings": [
     {
+      "label": "At least 5 pages - each with a purpose",
+      "type": "feature",
+      "featureId": "pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 25,
+      "msg": "At least 5 pages",
+      "failMsg": "Less than 5",
+      "stockComments": {
+        "partial": "Less than 5",
+        "zero": "Missing"
+      },
+      "cell": "C7",
+      "commentCell": "E7"
+    },
+    {
+      "label": "Consistent header on each page",
+      "type": "feature",
+      "featureId": "header_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 13,
+      "msg": "A header on each page",
+      "failMsg": "On some",
+      "stockComments": {
+        "partial": "On some",
+        "zero": "Missing"
+      },
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "label": "Header identifies site purpose",
+      "type": "manual",
+      "maxScore": 5,
+      "msg": "Header identifies the site's purpose (checked by hand)",
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "label": "Consistent footer on each page",
+      "type": "feature",
+      "featureId": "footer_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 13,
+      "msg": "A footer on each page",
+      "failMsg": "On some",
+      "stockComments": {
+        "partial": "On some",
+        "zero": "Missing"
+      },
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "label": "Consistent navigation bar on each page",
+      "type": "feature",
+      "featureId": "nav_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 25,
+      "msg": "A navigation bar on each page",
+      "failMsg": "On some",
+      "stockComments": {
+        "partial": "On some",
+        "zero": "Missing"
+      },
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "label": "Content on each page (text, images or table)",
+      "type": "feature",
+      "featureId": "content_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 13,
+      "msg": "Content on each page (text, images or a table)",
+      "failMsg": "On some",
+      "stockComments": {
+        "partial": "On some",
+        "zero": "None"
+      },
+      "cell": "C12",
+      "commentCell": "E12"
+    },
+    {
+      "label": "At least 3 figures",
       "type": "element_check",
-      "maxScore": 1,
-      "msg": "Required HTML elements present"
+      "ids": [
+        "figures"
+      ],
+      "maxScore": 12,
+      "msg": "At least 3 figures with images",
+      "stockComments": {
+        "zero": "None"
+      },
+      "cell": "C13",
+      "commentCell": "E13"
     },
     {
-      "type": "css_selector_check",
-      "maxScore": 1,
-      "msg": "Layout selectors styled (footer/nav/header — optional in original rubric)"
+      "label": "Images have alt text",
+      "type": "feature",
+      "featureId": "img_no_alt",
+      "maxCount": 0,
+      "maxScore": 7,
+      "msg": "Images have alt text",
+      "failMsg": "Images with no alt text",
+      "stockComments": {
+        "partial": "Some",
+        "zero": "No"
+      },
+      "cell": "C14",
+      "commentCell": "E14"
     },
     {
-      "type": "file_count",
-      "countId": "html",
-      "maxScore": 1,
-      "msg": "At least 5 HTML files"
+      "label": "A table with min 2 cols and 2 rows",
+      "type": "element_check",
+      "ids": [
+        "table_rows",
+        "table_headings"
+      ],
+      "maxScore": 25,
+      "msg": "A table with at least 2 columns, 2 rows and column headings",
+      "stockComments": {
+        "partial": "Less than 2",
+        "zero": "Missing"
+      },
+      "cell": "C15",
+      "commentCell": "E15"
     },
     {
-      "type": "file_count",
-      "countId": "css",
-      "maxScore": 1,
-      "msg": "At least 1 CSS file"
+      "label": "Header element on each page",
+      "type": "feature",
+      "featureId": "header_element_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 13,
+      "msg": "A header element on each page",
+      "failMsg": "On some",
+      "stockComments": {
+        "partial": "On some",
+        "zero": "Missing"
+      },
+      "cell": "C19",
+      "commentCell": "E19"
     },
     {
-      "type": "path_exists",
-      "pathPattern": "index.htm",
-      "maxScore": 1,
-      "msg": "Home page named index.html"
+      "label": "One CSS file used on all pages",
+      "type": "feature",
+      "featureId": "stylesheet_pages",
+      "minCount": 5,
+      "maxScore": 12,
+      "msg": "A linked style sheet on each page",
+      "failMsg": "Missing on some pages",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C20",
+      "commentCell": "E20"
     },
     {
+      "label": "One embedded style",
+      "type": "element_check",
+      "ids": [
+        "embedded_style"
+      ],
+      "maxScore": 12,
+      "msg": "An embedded style sheet",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "label": "Each page has section, article and header",
+      "type": "feature",
+      "featureId": "semantic_pages",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 5,
+      "msg": "Section, article and header on each page",
+      "failMsg": "Some",
+      "stockComments": {
+        "partial": "Some",
+        "zero": "Missing"
+      },
+      "cell": "C22",
+      "commentCell": "E22"
+    },
+    {
+      "label": "Syntax of HTML and CSS",
+      "type": "html_validate",
+      "maxScore": 5,
+      "tolerance": 3,
+      "msg": "HTML is valid",
+      "stockComments": {
+        "zero": "Syntax errors"
+      },
+      "cell": "C23",
+      "commentCell": "E23"
+    },
+    {
+      "label": "Syntax of HTML and CSS",
+      "type": "css_validate",
+      "maxScore": 5,
+      "tolerance": 3,
+      "msg": "CSS is valid",
+      "stockComments": {
+        "zero": "Syntax errors"
+      },
+      "cell": "C24",
+      "commentCell": "E24"
+    },
+    {
+      "label": "Best practices: indentation, style, comments, etc.",
       "type": "feature",
       "featureId": "head_comment",
-      "maxScore": 1,
-      "msg": "Comment in the head section"
+      "maxScore": 3,
+      "msg": "Developer name comment in the head",
+      "stockComments": {
+        "zero": "Your name and comments"
+      },
+      "cell": "C25",
+      "commentCell": "E25"
     },
     {
       "type": "feature",
-      "featureId": "copyright",
-      "maxScore": 1,
-      "msg": "Copyright symbol in the footer"
+      "featureId": "comments",
+      "minCount": 2,
+      "maxScore": 2,
+      "msg": "Two or more comments",
+      "stockComments": {
+        "zero": "No comments"
+      },
+      "cell": "C25",
+      "commentCell": "E25"
     },
     {
-      "type": "html_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "HTML is valid"
+      "label": "Completed code review for your site",
+      "type": "manual",
+      "maxScore": 5,
+      "msg": "Completed code review (handed in as its own Canvas assignment; checked by hand)",
+      "cell": "C26",
+      "commentCell": "E26"
     },
     {
-      "type": "css_validate",
-      "maxScore": 1,
-      "tolerance": 3,
-      "msg": "CSS is valid"
+      "label": "Correct URL submitted",
+      "type": "site_check",
+      "aspect": "link",
+      "maxScore": 12,
+      "msg": "Correct URL submitted",
+      "stockComments": {
+        "partial": "Incorrect",
+        "zero": "Missing"
+      },
+      "cell": "C30",
+      "commentCell": "E30"
     },
     {
-      "type": "name_check",
-      "maxScore": 1,
-      "msg": "File/folder names are web-safe"
+      "label": "Published on citstudent",
+      "type": "site_check",
+      "aspect": "pages",
+      "maxScore": 38,
+      "msg": "Published on citstudent (pages load)",
+      "stockComments": {
+        "partial": "Bad links",
+        "zero": "Missing"
+      },
+      "cell": "C31",
+      "commentCell": "E31"
     }
   ],
   "validate": {
@@ -187,7 +392,28 @@
       "attr-quotes": "off",
       "element-case": "off",
       "no-implicit-button-type": "off",
-      "wcag/h63": "off"
+      "wcag/h63": "off",
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
-  }
+  },
+  "canvas": {
+    "assignmentId": 151627,
+    "allAttempts": true
+  },
+  "titleCell": "A1",
+  "summaryCell": "A2",
+  "summaryComments": {
+    "cells": [
+      "A37",
+      "A38",
+      "A39",
+      "A40"
+    ]
+  },
+  "graderCell": "E1"
 }

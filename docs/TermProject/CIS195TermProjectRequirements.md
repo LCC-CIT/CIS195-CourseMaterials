@@ -32,4 +32,4 @@ The project must include the following:
 
   - Each page should include section, article, and header semantic elements.
 
-See the [Term Project Grading Rubric](TermProjectRubric-CIS195.htm) for details on how the project will be graded.
+See the [Term Project Grading Rubric](TermProjectRubric-CIS195.html) for details on how the project will be graded.
