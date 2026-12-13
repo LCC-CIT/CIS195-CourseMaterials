@@ -85,14 +85,18 @@
   },
   "mappings": [
     {
+      "label": "Embedded style",
       "type": "element_check",
-      "ids": ["embedded_style"],
+      "ids": [
+        "embedded_style"
+      ],
       "maxScore": 2,
       "msg": "Part 1: embedded style on the home page",
       "cell": "C7",
       "commentCell": "E7"
     },
     {
+      "label": "3 rules",
       "type": "feature",
       "featureId": "embedded_rules",
       "minCount": 3,
@@ -103,14 +107,18 @@
       "commentCell": "E8"
     },
     {
+      "label": "in-line style",
       "type": "element_check",
-      "ids": ["inline_style"],
+      "ids": [
+        "inline_style"
+      ],
       "maxScore": 2,
       "msg": "Part 1: in-line style on the home page",
       "cell": "C9",
       "commentCell": "E9"
     },
     {
+      "label": "Code style and syntax",
       "type": "html_validate",
       "maxScore": 3,
       "tolerance": 3,
@@ -119,6 +127,7 @@
       "commentCell": "E10"
     },
     {
+      "label": "External style sheet",
       "type": "file_count",
       "countId": "css",
       "maxScore": 3,
@@ -127,6 +136,7 @@
       "commentCell": "E15"
     },
     {
+      "label": "8 rules",
       "type": "feature",
       "featureId": "css_rules",
       "minCount": 8,
@@ -137,6 +147,7 @@
       "commentCell": "E16"
     },
     {
+      "label": "Element selector",
       "type": "feature",
       "featureId": "element_selector",
       "maxScore": 1,
@@ -145,6 +156,7 @@
       "commentCell": "E17"
     },
     {
+      "label": "Contextual selector",
       "type": "feature",
       "featureId": "contextual_selector",
       "maxScore": 1,
@@ -153,6 +165,7 @@
       "commentCell": "E18"
     },
     {
+      "label": "id selector",
       "type": "feature",
       "featureId": "id_selector",
       "maxScore": 1,
@@ -161,6 +174,7 @@
       "commentCell": "E19"
     },
     {
+      "label": "4 property types",
       "type": "feature",
       "featureId": "property_types",
       "minCount": 4,
@@ -171,6 +185,7 @@
       "commentCell": "E20"
     },
     {
+      "label": "linked to each page",
       "type": "feature",
       "featureId": "stylesheet_links",
       "minCount": 4,
@@ -181,6 +196,7 @@
       "commentCell": "E21"
     },
     {
+      "label": "class selector",
       "type": "feature",
       "featureId": "class_selector",
       "maxScore": 1,
@@ -189,6 +205,7 @@
       "commentCell": "E22"
     },
     {
+      "label": "Code style and syntax",
       "type": "css_validate",
       "maxScore": 2,
       "tolerance": 3,
@@ -212,7 +229,12 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -221,7 +243,14 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A31", "A32", "A33", "A34"] },
+  "summaryComments": {
+    "cells": [
+      "A31",
+      "A32",
+      "A33",
+      "A34"
+    ]
+  },
   "graderCell": "E1",
   "calibration": {
     "starter": "../../../CIS195-LabSolutions/Lab02"

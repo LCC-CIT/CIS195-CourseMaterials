@@ -5,15 +5,53 @@
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
-      { "id": "header_heading", "selector": "header :is(h1, h2, h3)", "description": "heading in the page header" },
-      { "id": "name_input", "selector": "input:is([name*='name' i], [id*='name' i])", "description": "name input" },
-      { "id": "email_input", "selector": "input:is([type='email' i], [name*='email' i], [id*='email' i])", "description": "e-mail address input" },
-      { "id": "address_input", "selector": ":is(input, textarea):is([name*='addr' i], [id*='addr' i], [name*='street' i], [id*='street' i], [name*='city' i], [id*='city' i]):not([type='email' i]):not([name*='email' i]):not([id*='email' i])", "description": "mailing address input" },
-      { "id": "phone_input", "selector": "input:is([type='tel' i], [name*='phone' i], [id*='phone' i])", "description": "phone number input" },
-      { "id": "textarea", "selector": "form textarea", "description": "text area" },
-      { "id": "fieldsets", "selector": "fieldset", "minCount": 2, "description": "two field sets" },
-      { "id": "legends", "selector": "fieldset > legend", "minCount": 2, "description": "a legend in each field set" },
-      { "id": "footer", "selector": "footer", "description": "page footer" }
+      {
+        "id": "header_heading",
+        "selector": "header :is(h1, h2, h3)",
+        "description": "heading in the page header"
+      },
+      {
+        "id": "name_input",
+        "selector": "input:is([name*='name' i], [id*='name' i])",
+        "description": "name input"
+      },
+      {
+        "id": "email_input",
+        "selector": "input:is([type='email' i], [name*='email' i], [id*='email' i])",
+        "description": "e-mail address input"
+      },
+      {
+        "id": "address_input",
+        "selector": ":is(input, textarea):is([name*='addr' i], [id*='addr' i], [name*='street' i], [id*='street' i], [name*='city' i], [id*='city' i]):not([type='email' i]):not([name*='email' i]):not([id*='email' i])",
+        "description": "mailing address input"
+      },
+      {
+        "id": "phone_input",
+        "selector": "input:is([type='tel' i], [name*='phone' i], [id*='phone' i])",
+        "description": "phone number input"
+      },
+      {
+        "id": "textarea",
+        "selector": "form textarea",
+        "description": "text area"
+      },
+      {
+        "id": "fieldsets",
+        "selector": "fieldset",
+        "minCount": 2,
+        "description": "two field sets"
+      },
+      {
+        "id": "legends",
+        "selector": "fieldset > legend",
+        "minCount": 2,
+        "description": "a legend in each field set"
+      },
+      {
+        "id": "footer",
+        "selector": "footer",
+        "description": "page footer"
+      }
     ]
   },
   "analysis": {
@@ -29,8 +67,14 @@
         "id": "form_background",
         "match": {
           "anyOf": [
-            { "regex": "(?<![\\w.#-])form(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:", "flags": "i" },
-            { "regex": "<form\\b[^>]*style\\s*=\\s*[\"'][^\"']*background", "flags": "i" }
+            {
+              "regex": "(?<![\\w.#-])form(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:",
+              "flags": "i"
+            },
+            {
+              "regex": "<form\\b[^>]*style\\s*=\\s*[\"'][^\"']*background",
+              "flags": "i"
+            }
           ]
         },
         "fileRegex": "\\.(css|html?)$",
@@ -40,8 +84,14 @@
         "id": "field_background",
         "match": {
           "anyOf": [
-            { "regex": "(?<![\\w.#-])(input|textarea|select|fieldset)(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:", "flags": "i" },
-            { "regex": "<(input|textarea|fieldset)\\b[^>]*style\\s*=\\s*[\"'][^\"']*background", "flags": "i" }
+            {
+              "regex": "(?<![\\w.#-])(input|textarea|select|fieldset)(?![\\w-])[^{}<;]*\\{[^}]*background(-color)?\\s*:",
+              "flags": "i"
+            },
+            {
+              "regex": "<(input|textarea|fieldset)\\b[^>]*style\\s*=\\s*[\"'][^\"']*background",
+              "flags": "i"
+            }
           ]
         },
         "fileRegex": "\\.(css|html?)$",
@@ -50,19 +100,179 @@
     ]
   },
   "mappings": [
-    { "type": "element_check", "ids": ["header_heading"], "maxScore": 1, "msg": "Heading in the page header", "cell": "C7", "commentCell": "E7" },
-    { "type": "element_check", "ids": ["name_input"], "maxScore": 3, "msg": "Name input", "cell": "C9", "commentCell": "E9" },
-    { "type": "element_check", "ids": ["email_input"], "maxScore": 3, "msg": "E-mail address input", "cell": "C10", "commentCell": "E10" },
-    { "type": "element_check", "ids": ["address_input"], "maxScore": 3, "msg": "Mailing address input", "cell": "C11", "commentCell": "E11" },
-    { "type": "element_check", "ids": ["phone_input"], "maxScore": 3, "msg": "Phone number input", "cell": "C12", "commentCell": "E12" },
-    { "type": "element_check", "ids": ["textarea"], "maxScore": 4, "msg": "Text area", "cell": "C13", "commentCell": "E13" },
-    { "type": "element_check", "ids": ["fieldsets", "legends"], "maxScore": 5, "msg": "Two field sets and legends", "cell": "C14", "commentCell": "E14" },
-    { "type": "feature", "featureId": "labels", "minCount": 5, "scoring": "proportional", "maxScore": 5, "msg": "Labels for the input elements (5 or more)", "cell": "C15", "commentCell": "E15" },
-    { "type": "element_check", "ids": ["footer"], "maxScore": 1, "msg": "Page footer", "cell": "C16", "commentCell": "E16" },
-    { "type": "feature", "featureId": "form_background", "maxScore": 2, "msg": "Form background color", "cell": "C18", "commentCell": "E18" },
-    { "type": "feature", "featureId": "field_background", "maxScore": 3, "msg": "Field background color (check that it's a different color)", "cell": "C19", "commentCell": "E19" },
-    { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and style (HTML is valid)", "cell": "C20", "commentCell": "E20" },
-    { "type": "site_check", "aspect": "link", "maxScore": 4, "msg": "Published to a web server", "cell": "C21", "commentCell": "E21" }
+    {
+      "label": "heading (like <h1>) in header for page",
+      "type": "element_check",
+      "ids": [
+        "header_heading"
+      ],
+      "maxScore": 1,
+      "msg": "Heading in the page header",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C7",
+      "commentCell": "E7"
+    },
+    {
+      "label": "Name",
+      "type": "element_check",
+      "ids": [
+        "name_input"
+      ],
+      "maxScore": 3,
+      "msg": "Name input",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "label": "email address",
+      "type": "element_check",
+      "ids": [
+        "email_input"
+      ],
+      "maxScore": 3,
+      "msg": "E-mail address input",
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "label": "Mailing address",
+      "type": "element_check",
+      "ids": [
+        "address_input"
+      ],
+      "maxScore": 3,
+      "msg": "Mailing address input",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "label": "Phone number",
+      "type": "element_check",
+      "ids": [
+        "phone_input"
+      ],
+      "maxScore": 3,
+      "msg": "Phone number input",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C12",
+      "commentCell": "E12"
+    },
+    {
+      "label": "Text area",
+      "type": "element_check",
+      "ids": [
+        "textarea"
+      ],
+      "maxScore": 4,
+      "msg": "Text area",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C13",
+      "commentCell": "E13"
+    },
+    {
+      "label": "Two field sets and legends",
+      "type": "element_check",
+      "ids": [
+        "fieldsets",
+        "legends"
+      ],
+      "maxScore": 5,
+      "msg": "Two field sets and legends",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C14",
+      "commentCell": "E14"
+    },
+    {
+      "label": "Labels for all input elements",
+      "type": "feature",
+      "featureId": "labels",
+      "minCount": 5,
+      "scoring": "proportional",
+      "maxScore": 5,
+      "msg": "Labels for the input elements (5 or more)",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C15",
+      "commentCell": "E15"
+    },
+    {
+      "label": "Page footer",
+      "type": "element_check",
+      "ids": [
+        "footer"
+      ],
+      "maxScore": 1,
+      "msg": "Page footer",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C16",
+      "commentCell": "E16"
+    },
+    {
+      "label": "Set form background color",
+      "type": "feature",
+      "featureId": "form_background",
+      "maxScore": 2,
+      "msg": "Form background color",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "label": "Field background color (a different color)",
+      "type": "feature",
+      "featureId": "field_background",
+      "maxScore": 3,
+      "msg": "Field background color (check that it's a different color)",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "label": "Syntax and style",
+      "type": "html_validate",
+      "maxScore": 3,
+      "tolerance": 3,
+      "msg": "Syntax and style (HTML is valid)",
+      "stockComments": {
+        "zero": "Syntax errors"
+      },
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "label": "Published to a web server",
+      "type": "site_check",
+      "aspect": "link",
+      "maxScore": 4,
+      "msg": "Published to a web server",
+      "stockComments": {
+        "partial": "URL incorrect",
+        "zero": "No URL"
+      },
+      "cell": "C21",
+      "commentCell": "E21"
+    }
   ],
   "validate": {
     "htmlRules": {
@@ -72,7 +282,12 @@
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
       "prefer-button": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -81,6 +296,13 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A26", "A27", "A28", "A29"] },
+  "summaryComments": {
+    "cells": [
+      "A26",
+      "A27",
+      "A28",
+      "A29"
+    ]
+  },
   "graderCell": "E1"
 }

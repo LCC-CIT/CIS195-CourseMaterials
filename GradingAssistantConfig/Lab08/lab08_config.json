@@ -5,15 +5,51 @@
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
-      { "id": "audio", "selector": "audio", "description": "audio element" },
-      { "id": "audio_source", "selector": "audio[src], audio source[src]", "description": "audio source file" },
-      { "id": "video", "selector": "video", "description": "video element" },
-      { "id": "video_source", "selector": "video[src], video source[src]", "description": "video source file" },
-      { "id": "iframe", "selector": "iframe", "description": "iframe element" },
-      { "id": "iframe_own_page", "selector": "iframe[src*='.htm' i]", "description": "iframe showing your own HTML page" },
-      { "id": "audio_controls", "selector": "audio[controls]:not([autoplay])", "description": "audio with controls and no autoplay" },
-      { "id": "video_controls", "selector": "video[controls]:not([autoplay])", "description": "video with controls and no autoplay" },
-      { "id": "iframe_title", "selector": "iframe[title]:not([title=''])", "description": "iframe with a title" }
+      {
+        "id": "audio",
+        "selector": "audio",
+        "description": "audio element"
+      },
+      {
+        "id": "audio_source",
+        "selector": "audio[src], audio source[src]",
+        "description": "audio source file"
+      },
+      {
+        "id": "video",
+        "selector": "video",
+        "description": "video element"
+      },
+      {
+        "id": "video_source",
+        "selector": "video[src], video source[src]",
+        "description": "video source file"
+      },
+      {
+        "id": "iframe",
+        "selector": "iframe",
+        "description": "iframe element"
+      },
+      {
+        "id": "iframe_own_page",
+        "selector": "iframe[src*='.htm' i]",
+        "description": "iframe showing your own HTML page"
+      },
+      {
+        "id": "audio_controls",
+        "selector": "audio[controls]:not([autoplay])",
+        "description": "audio with controls and no autoplay"
+      },
+      {
+        "id": "video_controls",
+        "selector": "video[controls]:not([autoplay])",
+        "description": "video with controls and no autoplay"
+      },
+      {
+        "id": "iframe_title",
+        "selector": "iframe[title]:not([title=''])",
+        "description": "iframe with a title"
+      }
     ]
   },
   "analysis": {
@@ -34,14 +70,118 @@
     ]
   },
   "mappings": [
-    { "type": "element_check", "ids": ["audio", "audio_source"], "maxScore": 8, "msg": "Audio element and source", "cell": "C6", "commentCell": "E6" },
-    { "type": "element_check", "ids": ["video", "video_source"], "maxScore": 8, "msg": "Video element and source", "cell": "C7", "commentCell": "E7" },
-    { "type": "element_check", "ids": ["iframe", "iframe_own_page"], "maxScore": 8, "msg": "iframe and content source", "cell": "C8", "commentCell": "E8" },
-    { "type": "element_check", "ids": ["audio_controls", "video_controls", "iframe_title"], "maxScore": 6, "msg": "Accessibility: controls, no autoplay, iframe title", "cell": "C9", "commentCell": "E9" },
-    { "type": "feature", "featureId": "head_comment", "maxScore": 1, "msg": "Developer name comment in the head", "cell": "C10", "commentCell": "E10" },
-    { "type": "feature", "featureId": "comments", "minCount": 2, "maxScore": 1, "msg": "Two or more comments", "cell": "C10", "commentCell": "E10" },
-    { "type": "html_validate", "maxScore": 3, "tolerance": 3, "msg": "Syntax and best practices (HTML is valid)", "cell": "C11", "commentCell": "E11" },
-    { "type": "site_check", "aspect": "link", "maxScore": 5, "msg": "Published to a web server", "cell": "C12", "commentCell": "E12" }
+    {
+      "label": "audio element and source",
+      "type": "element_check",
+      "ids": [
+        "audio",
+        "audio_source"
+      ],
+      "maxScore": 8,
+      "msg": "Audio element and source",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C6",
+      "commentCell": "E6"
+    },
+    {
+      "label": "Video element and source",
+      "type": "element_check",
+      "ids": [
+        "video",
+        "video_source"
+      ],
+      "maxScore": 8,
+      "msg": "Video element and source",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C7",
+      "commentCell": "E7"
+    },
+    {
+      "label": "iFrame and content source",
+      "type": "element_check",
+      "ids": [
+        "iframe",
+        "iframe_own_page"
+      ],
+      "maxScore": 8,
+      "msg": "iframe and content source",
+      "stockComments": {
+        "zero": "Missing"
+      },
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "label": "Accessibility features",
+      "type": "element_check",
+      "ids": [
+        "audio_controls",
+        "video_controls",
+        "iframe_title"
+      ],
+      "maxScore": 6,
+      "msg": "Accessibility: controls, no autoplay, iframe title",
+      "stockComments": {
+        "partial": "Missing controls or title",
+        "zero": "No controls, no iframe title"
+      },
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "label": "Code style and comments",
+      "type": "feature",
+      "featureId": "head_comment",
+      "maxScore": 1,
+      "msg": "Developer name comment in the head",
+      "stockComments": {
+        "zero": "No dev name"
+      },
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "type": "feature",
+      "featureId": "comments",
+      "minCount": 2,
+      "maxScore": 1,
+      "msg": "Two or more comments",
+      "stockComments": {
+        "zero": "No comments"
+      },
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "label": "Syntax and best practices",
+      "type": "html_validate",
+      "maxScore": 3,
+      "tolerance": 3,
+      "msg": "Syntax and best practices (HTML is valid)",
+      "stockComments": {
+        "partial": "Syntax errors",
+        "zero": "Syntax errors, missing head elements"
+      },
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "label": "Published to a web server",
+      "type": "site_check",
+      "aspect": "link",
+      "maxScore": 5,
+      "msg": "Published to a web server",
+      "stockComments": {
+        "partial": "URL incorrect",
+        "zero": "No URL"
+      },
+      "cell": "C12",
+      "commentCell": "E12"
+    }
   ],
   "validate": {
     "htmlRules": {
@@ -50,7 +190,12 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -59,6 +204,13 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A17", "A18", "A19", "A20"] },
+  "summaryComments": {
+    "cells": [
+      "A17",
+      "A18",
+      "A19",
+      "A20"
+    ]
+  },
   "graderCell": "E1"
 }

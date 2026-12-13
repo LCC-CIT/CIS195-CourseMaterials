@@ -87,14 +87,18 @@
   ],
   "mappings": [
     {
+      "label": "nav element",
       "type": "element_check",
-      "ids": ["nav_links"],
+      "ids": [
+        "nav_links"
+      ],
       "maxScore": 3,
       "msg": "Part 1: nav element with links",
       "cell": "C7",
       "commentCell": "E7"
     },
     {
+      "label": "hyperlinks to ids",
       "type": "feature",
       "featureId": "id_links",
       "minCount": 4,
@@ -105,22 +109,29 @@
       "commentCell": "E8"
     },
     {
+      "label": "image link",
       "type": "element_check",
-      "ids": ["image_link"],
+      "ids": [
+        "image_link"
+      ],
       "maxScore": 3,
       "msg": "Part 1: image link",
       "cell": "C9",
       "commentCell": "E9"
     },
     {
+      "label": "link to e-mail",
       "type": "element_check",
-      "ids": ["mailto_link"],
+      "ids": [
+        "mailto_link"
+      ],
       "maxScore": 3,
       "msg": "Part 1: link to an e-mail address",
       "cell": "C10",
       "commentCell": "E10"
     },
     {
+      "label": "Code quality",
       "type": "html_validate",
       "maxScore": 2,
       "tolerance": 3,
@@ -130,30 +141,43 @@
       "partId": "part1"
     },
     {
+      "label": "Image",
       "type": "element_check",
-      "ids": ["img_usemap", "map_name"],
+      "ids": [
+        "img_usemap",
+        "map_name"
+      ],
       "maxScore": 3,
       "msg": "Part 2: image with an image map",
       "cell": "C17",
       "commentCell": "E17"
     },
     {
+      "label": "Hot-spots (3)",
       "type": "element_check",
-      "ids": ["area_rect", "area_circle", "area_poly"],
+      "ids": [
+        "area_rect",
+        "area_circle",
+        "area_poly"
+      ],
       "maxScore": 6,
       "msg": "Part 2: hot-spots using rect, circle and poly",
       "cell": "C18",
       "commentCell": "E18"
     },
     {
+      "label": "Subfolder for pages",
       "type": "element_check",
-      "ids": ["base_or_subfolder"],
+      "ids": [
+        "base_or_subfolder"
+      ],
       "maxScore": 3,
       "msg": "Part 2: linked pages in a sub-folder",
       "cell": "C19",
       "commentCell": "E19"
     },
     {
+      "label": "Linked pages (3)",
       "type": "feature",
       "featureId": "linked_pages",
       "minCount": 3,
@@ -164,14 +188,18 @@
       "commentCell": "E20"
     },
     {
+      "label": "Link to filename.html#id",
       "type": "element_check",
-      "ids": ["link_to_page_id"],
+      "ids": [
+        "link_to_page_id"
+      ],
       "maxScore": 3,
       "msg": "Part 2: link to filename.html#id",
       "cell": "C21",
       "commentCell": "E21"
     },
     {
+      "label": "Code quality",
       "type": "html_validate",
       "maxScore": 2,
       "tolerance": 3,
@@ -195,7 +223,12 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -205,7 +238,12 @@
   "titleCell": "A1",
   "summaryCell": "A2",
   "summaryComments": {
-    "cells": ["A29", "A30", "A31", "A32"]
+    "cells": [
+      "A29",
+      "A30",
+      "A31",
+      "A32"
+    ]
   },
   "graderCell": "E1",
   "calibration": {

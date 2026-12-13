@@ -5,11 +5,31 @@
   "runtimeCheck": "none",
   "webContent": {
     "requiredElements": [
-      { "id": "header", "selector": "header", "description": "header element" },
-      { "id": "nav", "selector": "nav", "description": "nav element" },
-      { "id": "main", "selector": "main", "description": "main element" },
-      { "id": "aside_or_section", "selector": "aside, section, article", "description": "aside, section or article element" },
-      { "id": "footer", "selector": "footer", "description": "footer element" }
+      {
+        "id": "header",
+        "selector": "header",
+        "description": "header element"
+      },
+      {
+        "id": "nav",
+        "selector": "nav",
+        "description": "nav element"
+      },
+      {
+        "id": "main",
+        "selector": "main",
+        "description": "main element"
+      },
+      {
+        "id": "aside_or_section",
+        "selector": "aside, section, article",
+        "description": "aside, section or article element"
+      },
+      {
+        "id": "footer",
+        "selector": "footer",
+        "description": "footer element"
+      }
     ],
     "requiredCssProperties": [
       "display: grid",
@@ -77,22 +97,157 @@
     ]
   },
   "mappings": [
-    { "type": "css_property_check", "properties": ["display: grid"], "maxScore": 2, "msg": "Part 1: grid container", "cell": "C8", "commentCell": "E8" },
-    { "type": "css_property_check", "properties": ["grid-template-areas"], "maxScore": 3, "msg": "Part 1: grid-template-areas property", "cell": "C9", "commentCell": "E9" },
-    { "type": "feature", "featureId": "grid_area", "minCount": 4, "scoring": "proportional", "maxScore": 5, "msg": "Part 1: grid-area properties (4 or more)", "cell": "C10", "commentCell": "E10" },
-    { "type": "element_check", "ids": ["header", "nav", "main", "aside_or_section", "footer"], "maxScore": 6, "msg": "Part 1: HTML structural elements", "cell": "C12", "commentCell": "E12" },
-    { "type": "html_validate", "maxScore": 1, "tolerance": 3, "msg": "Part 1: HTML is valid", "cell": "C13", "commentCell": "E13" },
-    { "type": "css_validate", "maxScore": 1, "tolerance": 3, "msg": "Part 1: CSS is valid", "cell": "C13", "commentCell": "E13" },
-    { "type": "feature", "featureId": "nav_flex", "maxScore": 3, "msg": "Part 2: nav bar is a flex container", "cell": "C18", "commentCell": "E18" },
-    { "type": "feature", "featureId": "nav_align", "maxScore": 2, "msg": "Part 2: nav bar spacing and alignment", "cell": "C18", "commentCell": "E18" },
-    { "type": "feature", "featureId": "header_flex", "maxScore": 2, "msg": "Part 2: header is a flex container", "cell": "C19", "commentCell": "E19" },
-    { "type": "feature", "featureId": "header_column", "maxScore": 2, "msg": "Part 2: header items stacked (flex-direction: column)", "cell": "C19", "commentCell": "E19" },
-    { "type": "feature", "featureId": "header_align", "maxScore": 1, "msg": "Part 2: header spacing and alignment", "cell": "C19", "commentCell": "E19" },
-    { "type": "feature", "featureId": "footer_flex", "maxScore": 3, "msg": "Part 2: footer is a flex container", "cell": "C20", "commentCell": "E20" },
-    { "type": "feature", "featureId": "footer_align", "maxScore": 2, "msg": "Part 2: footer spacing and alignment", "cell": "C20", "commentCell": "E20" },
-    { "type": "css_validate", "maxScore": 2, "tolerance": 3, "msg": "Part 2: CSS is valid", "cell": "C21", "commentCell": "E21" },
-    { "type": "site_check", "aspect": "link", "maxScore": 2, "msg": "Correct URL on citstudent", "cell": "C25", "commentCell": "E25" },
-    { "type": "site_check", "aspect": "pages", "maxScore": 3, "msg": "All links work and pages load", "cell": "C26", "commentCell": "E26" }
+    {
+      "label": "grid container (could be body)",
+      "type": "css_property_check",
+      "properties": [
+        "display: grid"
+      ],
+      "maxScore": 2,
+      "msg": "Part 1: grid container",
+      "cell": "C8",
+      "commentCell": "E8"
+    },
+    {
+      "label": "grid-template-areas property",
+      "type": "css_property_check",
+      "properties": [
+        "grid-template-areas"
+      ],
+      "maxScore": 3,
+      "msg": "Part 1: grid-template-areas property",
+      "cell": "C9",
+      "commentCell": "E9"
+    },
+    {
+      "label": "grid-area properties",
+      "type": "feature",
+      "featureId": "grid_area",
+      "minCount": 4,
+      "scoring": "proportional",
+      "maxScore": 5,
+      "msg": "Part 1: grid-area properties (4 or more)",
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "label": "Structural elements added or used",
+      "type": "element_check",
+      "ids": [
+        "header",
+        "nav",
+        "main",
+        "aside_or_section",
+        "footer"
+      ],
+      "maxScore": 6,
+      "msg": "Part 1: HTML structural elements",
+      "cell": "C12",
+      "commentCell": "E12"
+    },
+    {
+      "label": "Correct syntax, style and best practices",
+      "type": "html_validate",
+      "maxScore": 1,
+      "tolerance": 3,
+      "msg": "Part 1: HTML is valid",
+      "cell": "C13",
+      "commentCell": "E13"
+    },
+    {
+      "type": "css_validate",
+      "maxScore": 1,
+      "tolerance": 3,
+      "msg": "Part 1: CSS is valid",
+      "cell": "C13",
+      "commentCell": "E13"
+    },
+    {
+      "label": "Nav bar",
+      "type": "feature",
+      "featureId": "nav_flex",
+      "maxScore": 3,
+      "msg": "Part 2: nav bar is a flex container",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "type": "feature",
+      "featureId": "nav_align",
+      "maxScore": 2,
+      "msg": "Part 2: nav bar spacing and alignment",
+      "cell": "C18",
+      "commentCell": "E18"
+    },
+    {
+      "label": "Header",
+      "type": "feature",
+      "featureId": "header_flex",
+      "maxScore": 2,
+      "msg": "Part 2: header is a flex container",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "type": "feature",
+      "featureId": "header_column",
+      "maxScore": 2,
+      "msg": "Part 2: header items stacked (flex-direction: column)",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "type": "feature",
+      "featureId": "header_align",
+      "maxScore": 1,
+      "msg": "Part 2: header spacing and alignment",
+      "cell": "C19",
+      "commentCell": "E19"
+    },
+    {
+      "label": "Footer",
+      "type": "feature",
+      "featureId": "footer_flex",
+      "maxScore": 3,
+      "msg": "Part 2: footer is a flex container",
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "type": "feature",
+      "featureId": "footer_align",
+      "maxScore": 2,
+      "msg": "Part 2: footer spacing and alignment",
+      "cell": "C20",
+      "commentCell": "E20"
+    },
+    {
+      "label": "Syntax and Style are correct",
+      "type": "css_validate",
+      "maxScore": 2,
+      "tolerance": 3,
+      "msg": "Part 2: CSS is valid",
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "label": "Correct URL on citstudent",
+      "type": "site_check",
+      "aspect": "link",
+      "maxScore": 2,
+      "msg": "Correct URL on citstudent",
+      "cell": "C25",
+      "commentCell": "E25"
+    },
+    {
+      "label": "All links work and pages load",
+      "type": "site_check",
+      "aspect": "pages",
+      "maxScore": 3,
+      "msg": "All links work and pages load",
+      "cell": "C26",
+      "commentCell": "E26"
+    }
   ],
   "validate": {
     "htmlRules": {
@@ -101,7 +256,12 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -110,6 +270,13 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A34", "A35", "A36", "A37"] },
+  "summaryComments": {
+    "cells": [
+      "A34",
+      "A35",
+      "A36",
+      "A37"
+    ]
+  },
   "graderCell": "E1"
 }

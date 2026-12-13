@@ -99,22 +99,30 @@
   },
   "mappings": [
     {
+      "label": "blockquote",
       "type": "element_check",
-      "ids": ["blockquote"],
+      "ids": [
+        "blockquote"
+      ],
       "maxScore": 2,
       "msg": "Part 1: blockquote",
       "cell": "C7",
       "commentCell": "E7"
     },
     {
+      "label": "figure + figcaption",
       "type": "element_check",
-      "ids": ["figure", "figcaption"],
+      "ids": [
+        "figure",
+        "figcaption"
+      ],
       "maxScore": 3,
       "msg": "Part 1: figure + figcaption",
       "cell": "C8",
       "commentCell": "E8"
     },
     {
+      "label": "special characters",
       "type": "feature",
       "featureId": "special_symbol",
       "maxScore": 3,
@@ -123,22 +131,29 @@
       "commentCell": "E9"
     },
     {
+      "label": "nested list",
       "type": "element_check",
-      "ids": ["nested_list"],
+      "ids": [
+        "nested_list"
+      ],
       "maxScore": 2,
       "msg": "Part 1: nested list",
       "cell": "C10",
       "commentCell": "E10"
     },
     {
+      "label": "Horizontal rule",
       "type": "element_check",
-      "ids": ["hr"],
+      "ids": [
+        "hr"
+      ],
       "maxScore": 1,
       "msg": "Part 1: horizontal rule",
       "cell": "C11",
       "commentCell": "E11"
     },
     {
+      "label": "comments",
       "type": "feature",
       "featureId": "comments",
       "minCount": 2,
@@ -148,6 +163,7 @@
       "commentCell": "E12"
     },
     {
+      "label": "Correct syntax",
       "type": "html_validate",
       "maxScore": 2,
       "tolerance": 3,
@@ -156,22 +172,30 @@
       "commentCell": "E13"
     },
     {
+      "label": "Best practices",
       "type": "element_check",
-      "ids": ["img_alt"],
+      "ids": [
+        "img_alt"
+      ],
       "maxScore": 2,
       "msg": "Part 1 best practices: images have alt text",
       "cell": "C14",
       "commentCell": "E14"
     },
     {
+      "label": "Home page",
       "type": "element_check",
-      "ids": ["home_page", "home_review_links"],
+      "ids": [
+        "home_page",
+        "home_review_links"
+      ],
       "maxScore": 4,
       "msg": "Part 2: home page index.html linking to the three review pages",
       "cell": "C18",
       "commentCell": "E18"
     },
     {
+      "label": "Three review pages",
       "type": "feature",
       "featureId": "review_pages",
       "minCount": 3,
@@ -182,6 +206,7 @@
       "commentCell": "E19"
     },
     {
+      "label": "Reviews in sub-folder",
       "type": "feature",
       "featureId": "pages_in_reviews",
       "minCount": 3,
@@ -192,22 +217,29 @@
       "commentCell": "E20"
     },
     {
+      "label": "One figure per review",
       "type": "element_check",
-      "ids": ["review_figures"],
+      "ids": [
+        "review_figures"
+      ],
       "maxScore": 2,
       "msg": "Part 2: one figure with an image per review page",
       "cell": "C21",
       "commentCell": "E21"
     },
     {
+      "label": "Images in sub-folder",
       "type": "element_check",
-      "ids": ["img_src_images"],
+      "ids": [
+        "img_src_images"
+      ],
       "maxScore": 4,
       "msg": "Part 2: images loaded from the images/ folder",
       "cell": "C22",
       "commentCell": "E22"
     },
     {
+      "label": "Correct syntax",
       "type": "html_validate",
       "maxScore": 2,
       "tolerance": 3,
@@ -216,6 +248,7 @@
       "commentCell": "E23"
     },
     {
+      "label": "Best Practices",
       "type": "feature",
       "featureId": "head_comment_each",
       "minCount": 4,
@@ -244,7 +277,12 @@
       "element-case": "off",
       "no-implicit-button-type": "off",
       "wcag/h63": "off",
-      "no-raw-characters": ["error", { "relaxed": true }]
+      "no-raw-characters": [
+        "error",
+        {
+          "relaxed": true
+        }
+      ]
     }
   },
   "canvas": {
@@ -253,7 +291,21 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A29", "A30", "A31", "A32", "A33"], "cutoffs": [0.95, 0.9, 0.8, 0.7] },
+  "summaryComments": {
+    "cells": [
+      "A29",
+      "A30",
+      "A31",
+      "A32",
+      "A33"
+    ],
+    "cutoffs": [
+      0.95,
+      0.9,
+      0.8,
+      0.7
+    ]
+  },
   "calibration": {
     "solution": "../../../CIS195-LabSolutions/Lab02"
   }

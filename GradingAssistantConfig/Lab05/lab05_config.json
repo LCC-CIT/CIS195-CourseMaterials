@@ -102,6 +102,7 @@
   },
   "mappings": [
     {
+      "label": "Site has a .css file with rules that:",
       "type": "file_count",
       "countId": "css",
       "maxScore": 1,
@@ -110,6 +111,7 @@
       "commentCell": "E7"
     },
     {
+      "label": "Set a background image",
       "type": "feature",
       "featureId": "background_image",
       "maxScore": 2,
@@ -118,6 +120,7 @@
       "commentCell": "E8"
     },
     {
+      "label": "Set the body of the page to fixed width",
       "type": "feature",
       "featureId": "body_fixed_width",
       "maxScore": 2,
@@ -126,6 +129,7 @@
       "commentCell": "E9"
     },
     {
+      "label": "Float a figure right",
       "type": "feature",
       "featureId": "float_right",
       "maxScore": 4,
@@ -134,6 +138,7 @@
       "commentCell": "E10"
     },
     {
+      "label": "Clear the float",
       "type": "feature",
       "featureId": "clear_float",
       "maxScore": 1,
@@ -142,6 +147,7 @@
       "commentCell": "E11"
     },
     {
+      "label": "CSS syntax and style are correct",
       "type": "css_validate",
       "tolerance": 3,
       "maxScore": 2,
@@ -150,6 +156,7 @@
       "commentCell": "E12"
     },
     {
+      "label": "Navigation links on each page",
       "type": "feature",
       "featureId": "pages_with_nav",
       "minCount": 4,
@@ -160,6 +167,7 @@
       "commentCell": "E17"
     },
     {
+      "label": "Padding, visible border, margin on a figure",
       "type": "feature",
       "featureId": "figure_padding",
       "maxScore": 0.5,
@@ -184,6 +192,7 @@
       "commentCell": "E18"
     },
     {
+      "label": "Rounded corners on a figure",
       "type": "feature",
       "featureId": "figure_rounded",
       "maxScore": 2,
@@ -192,6 +201,7 @@
       "commentCell": "E19"
     },
     {
+      "label": "Relative location for figure",
       "type": "feature",
       "featureId": "relative_offset",
       "maxScore": 3,
@@ -200,6 +210,7 @@
       "commentCell": "E20"
     },
     {
+      "label": "Background image for all headers",
       "type": "feature",
       "featureId": "header_background_image",
       "maxScore": 2,
@@ -208,6 +219,7 @@
       "commentCell": "E21"
     },
     {
+      "label": "Z-index of H1 puts it on top",
       "type": "feature",
       "featureId": "h1_z_index",
       "maxScore": 2,
@@ -216,6 +228,7 @@
       "commentCell": "E22"
     },
     {
+      "label": "Syntax and Style are correct",
       "type": "css_validate",
       "tolerance": 3,
       "maxScore": 1,
@@ -232,6 +245,7 @@
       "commentCell": "E23"
     },
     {
+      "label": "Correct URL",
       "type": "site_check",
       "aspect": "link",
       "maxScore": 3,
@@ -240,6 +254,7 @@
       "commentCell": "E27"
     },
     {
+      "label": "Pages load correctly",
       "type": "site_check",
       "aspect": "pages",
       "maxScore": 7,
@@ -269,6 +284,13 @@
   },
   "titleCell": "A1",
   "summaryCell": "A2",
-  "summaryComments": { "cells": ["A35", "A36", "A37", "A38"] },
+  "summaryComments": {
+    "cells": [
+      "A35",
+      "A36",
+      "A37",
+      "A38"
+    ]
+  },
   "graderCell": "E1"
 }
