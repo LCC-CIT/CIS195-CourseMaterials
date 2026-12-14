@@ -1,3 +1,10 @@
+---
+title: Term Project Rubric
+description: The grading rubric for the CIS 195 term project, a multi-page web site of your choice.
+keywords: term project, rubric, grading, points
+material: Lab Instructions
+author: Brian Bird
+---
 <h1>Term Project Grading Rubric</h1>
 
 <h2>CIS195, Web Authoring</h2>
