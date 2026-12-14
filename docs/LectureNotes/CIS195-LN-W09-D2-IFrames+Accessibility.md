@@ -19,7 +19,7 @@ author: Brian Bird
 
 - Means "inline frame"
 - A way of embedding a web page (or other document) inside of a web page.
-  In the example below, the embedded web page is [butterflies.html](butterflies.html)
+  In the example below, the embedded web page is [butterflies.html](butterflies.md)
 - Reference: <a href="https://www.w3schools.com/tags/tag_iframe.asp" target="_blank">w3schools iframe</a>
 ### Example: Embedding a Web Page
 

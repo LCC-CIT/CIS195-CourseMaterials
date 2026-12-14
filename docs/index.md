@@ -42,20 +42,20 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
   12\. <a href="https://flaviocopes.com/book/html/#12-images" target="_blank">Images</a>, just 12, not 12.1, 12.2, etc.
 - Lecture Notes
 
-  - [Intro to the Course](LectureNotes/CIS195-LN-W01-D1-IntroToCourse.html)
-  - [Basic HTML Elements](LectureNotes/CIS195-LN-W01-D2-BasicHtmlElements.html)
-  - [Resizing Images](LectureNotes/CIS195-LN-W01-D2B-ResizingImages.html)
+  - [Intro to the Course](LectureNotes/CIS195-LN-W01-D1-IntroToCourse.md)
+  - [Basic HTML Elements](LectureNotes/CIS195-LN-W01-D2-BasicHtmlElements.md)
+  - [Resizing Images](LectureNotes/CIS195-LN-W01-D2B-ResizingImages.md)
 - Examples
   - <a href="https://lcc-cit.github.io/CIS195-Demos/Unit01/BasicPage/empty.html" target="_blank">Empty Web Page</a> 
   - <a href="https://lcc-cit.github.io/CIS195-Demos/Unit01/OregonWebSite" target="_blank">My Oregon Page</a> 
   - <a href="https://lcc-cit.github.io/CIS195-Demos/Week1/Demo1.html" target="_blank">My Demo Page</a>
 - Lab Assignment
-  - [Lab 1 Instructions](Labs/Lab01/Lab1Instructions-PersonalBio.html)
+  - [Lab 1 Instructions](Labs/Lab01/Lab1Instructions-PersonalBio.md)
   - [Lab 1 Rubric](Labs/Lab01/Lab01Rubric_CS195.htm)
 
 ### 2. More on Creating Web Pages with HTML
 
-- [Overview](LectureNotes/CIS195-LN-W02-D0-BasicHtmlElements-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W02-D0-BasicHtmlElements-Objectives.md)
 
 - Reading
 
@@ -79,9 +79,9 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 - Lecture Notes
 
-  - [More HTML](LectureNotes/CIS195-LN-W02-D1-MoreBasicHtml.html)
-  - [Absolute and Relative File Paths](LectureNotes/CIS195-LN-W02-D2A-AbsoluteAndRelativeLinks.html)
-  - [History of HTML](LectureNotes/CIS195-LN-W02-D2-History.html)
+  - [More HTML](LectureNotes/CIS195-LN-W02-D1-MoreBasicHtml.md)
+  - [Absolute and Relative File Paths](LectureNotes/CIS195-LN-W02-D2A-AbsoluteAndRelativeLinks.md)
+  - [History of HTML](LectureNotes/CIS195-LN-W02-D2-History.md)
 
 - Examples
 
@@ -94,12 +94,12 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 3. Developing a Web Site
 
-- [Overview](LectureNotes/CIS195-LN-W03-D0-Overview.html)
+- [Overview](LectureNotes/CIS195-LN-W03-D0-Overview.md)
 - Reading
   - [Uploading your website to the CIT Web Server](Lessons/UploadingWebSites.html)
 
 - Lecture Notes
-  - [Site Structure and Navigation](LectureNotes/CIS195-LN-W03-D1-SiteDesign+links.html)
+  - [Site Structure and Navigation](LectureNotes/CIS195-LN-W03-D1-SiteDesign+links.md)
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/LectureNotes/CIS195-LN-W03-D2-UploadToWebServer_8wk.html" target="_blank">Publishing to a Web Server</a>
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/LectureNotes/CIS195-LN-W03-D2-ImageMaps.html" target="_blank">Image Maps</a>
 
@@ -115,7 +115,7 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 4. Designing a Page with CSS 
 
-- [Overview](LectureNotes/CIS195-LN-W04-D0-Overview.html)
+- [Overview](LectureNotes/CIS195-LN-W04-D0-Overview.md)
 
 - Reading
 
@@ -153,19 +153,19 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 5. Midterm, Term Project Proposal
 
-- [Overview](LectureNotes/CIS195-LN-W05-D0-Overview.html)
+- [Overview](LectureNotes/CIS195-LN-W05-D0-Overview.md)
 - Lecture Notes
-  - [Midterm Review](LectureNotes/CIS195-LN-W05-D1-MidtermReview.html)
+  - [Midterm Review](LectureNotes/CIS195-LN-W05-D1-MidtermReview.md)
 - Midterm Quiz 
   See the syllabus for details about the time and place of the midterm quiz.
 - Term Project Assignment
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/TermProject/CIS195TermProjectRequirements.html" target="_blank">Term Project Instructions</a>
-  - [Term Project Proposal Instructions](TermProject/CIS195TermProjectProposal.html)
+  - [Term Project Proposal Instructions](TermProject/CIS195TermProjectProposal.md)
 
 
 ### 6. Page Layout with CSS
 
-- [Overview](LectureNotes/CIS195-LN-W06-D0-CssPageLayout-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W06-D0-CssPageLayout-Objectives.md)
 
 - Reading
   
@@ -179,9 +179,9 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
   
 - Lecture Notes
   
-  - [CSS Box Model](LectureNotes/CIS195-LN-W06-D1-CssLayout-BoxModel.html)
-  - [CSS Layout, Float Property](LectureNotes/CIS195-LN-W06-D2-CssLayout-Float.html)
-  - [More CSS Layout, Positioning](LectureNotes/CIS195-LN-W06-DX-CssLayout-Positioning.html)
+  - [CSS Box Model](LectureNotes/CIS195-LN-W06-D1-CssLayout-BoxModel.md)
+  - [CSS Layout, Float Property](LectureNotes/CIS195-LN-W06-D2-CssLayout-Float.md)
+  - [More CSS Layout, Positioning](LectureNotes/CIS195-LN-W06-DX-CssLayout-Positioning.md)
   
 - Example
   - <a href="https://lcc-cit.github.io/CIS195-Demos/Unit04/Finished/" target="_blank">Guide to South India</a>
@@ -197,7 +197,7 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 7. CSS Flexbox and Grid
 
-- [Overview](LectureNotes/CIS195-LN-W07-D0-CssGridAndFlexbox-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W07-D0-CssGridAndFlexbox-Objectives.md)
 
 - Reading
   
@@ -207,17 +207,17 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
   32\. <a href="https://flaviocopes.com/book/css/#32-flexbox" target="_blank">Flexbox</a> 
 
 - Lecture Notes
-  - [CSS Flex Box](LectureNotes/CIS195-LN-W06-D2B-CssFlexBox.html)
-  - [CSS Grid](LectureNotes/CIS195-LN-W06-D2A-CssGrid.html)
+  - [CSS Flex Box](LectureNotes/CIS195-LN-W06-D2B-CssFlexBox.md)
+  - [CSS Grid](LectureNotes/CIS195-LN-W06-D2A-CssGrid.md)
 
 - Lab Assignment
-  - [Lab 6 Instructions](Labs/Lab06/Lab6Instructions.html)
+  - [Lab 6 Instructions](Labs/Lab06/Lab6Instructions.md)
   - [Lab 6 Rubric](Labs/Lab06/Lab6Rubric-CIS195.htm)
 
 
 ### 8. HTML Forms for User Input
 
-- [Overview](LectureNotes/CIS195-LN-W08-D0-HtmlForms-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W08-D0-HtmlForms-Objectives.md)
 
 - Lecture Notes
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/LectureNotes/CIS195-LN-W08-D1-Forms.html" target="_blank">Forms - Part 1</a>
@@ -230,11 +230,11 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 9. Multimedia for the Web
 
-- [Overview](LectureNotes/CIS195-LN-W09-D0-Multimedia-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W09-D0-Multimedia-Objectives.md)
 
 - Lecture Notes
-  - [HTML Audio and Video](LectureNotes/CIS195-LN-W09-D1-Audio+Video.html)
-  - [HTML iFrames and Accessible Multimedia](LectureNotes/CIS195-LN-W09-D2-IFrames+Accessibility.html)
+  - [HTML Audio and Video](LectureNotes/CIS195-LN-W09-D1-Audio+Video.md)
+  - [HTML iFrames and Accessible Multimedia](LectureNotes/CIS195-LN-W09-D2-IFrames+Accessibility.md)
 - Lab Assignment
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/Labs/Lab08/Lab8Instructions.html" target="_blank">Lab 8 Instructions</a>
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/Labs/Lab08/Lab8Rubric-CIS195.htm" target="_blank">Lab 8 Rubric</a>
@@ -244,18 +244,18 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 
 ### 10.1 HTML Tables and Term Project
 
-- [Overview](LectureNotes/CIS195-LN-W10-D0-HtmlTables-Objectives.html)
+- [Overview](LectureNotes/CIS195-LN-W10-D0-HtmlTables-Objectives.md)
 
 - Lecture Notes
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/LectureNotes/CIS195-LN-W07-D1-Tables.html" target="_blank">Tables</a>
-  - [CSS Table Styling](LectureNotes/CIS195-LN-W07-D2-Table-styling.html)
+  - [CSS Table Styling](LectureNotes/CIS195-LN-W07-D2-Table-styling.md)
   - <a href="https://lcc-cit.github.io/CIS195-CourseMaterials/LectureNotes/CIS195-LN-W10-D1-Review.html" target="_blank">Review</a>
 
 - Example
   - <a href="https://lcc-cit.github.io/CIS195-Demos/Tables/TablePractice.html" target="_blank">Table Practice</a>
 
 - Lab Assignment
-  - [Lab 9 Instructions](Labs/Lab09/Lab9Instructions.html)
+  - [Lab 9 Instructions](Labs/Lab09/Lab9Instructions.md)
   - [Lab 9 Rubric](Labs/Lab09/Lab9Rubric-CIS195.htm)
 
 - Term Project Assignment
@@ -266,12 +266,12 @@ This is a "normal" term with ten weeks of class plus a final exam week (week 11)
 ### 10.2 (Optional) Advanced CSS
 
 - Lecture Notes
-  - [Advanced CSS](LectureNotes/Archive/CIS195-LN-W10-D1-AdvancedCSS.html)
+  - [Advanced CSS](LectureNotes/Archive/CIS195-LN-W10-D1-AdvancedCSS.md)
 
 
 ### 11. Final Quiz
 
-- [Overview](LectureNotes/CIS195-LN-W11-D0-Overview.html)
+- [Overview](LectureNotes/CIS195-LN-W11-D0-Overview.md)
 
 See the syllabus for details about the time and place of the final quiz.
 

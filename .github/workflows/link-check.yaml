@@ -62,11 +62,17 @@ jobs:
           # --root-dir resolves the site's root-relative links against _site/.
           # --remap checks links to our own published pages against this build,
           # not the live site, which lags a push.
+          # Only the HTML pages are checked. The build also copies a Markdown page
+          # with no front matter through as its .md file, whose links to other
+          # pages' .md files don't resolve (a page with front matter has no .md
+          # copy); the rendered page has those links pointing to .html, and every
+          # Markdown page is rendered, so checking the HTML covers every link.
           args: >-
             --cache --max-cache-age 1d
             --root-dir ${{ github.workspace }}/_site
             --remap 'https://lcc-cit\.github\.io/CIS195-CourseMaterials/ file://${{ github.workspace }}/_site/CIS195-CourseMaterials/'
-            ./_site/CIS195-CourseMaterials/
+            './_site/CIS195-CourseMaterials/**/*.html'
+            './_site/CIS195-CourseMaterials/**/*.htm'
           fail: true
 
       - name: Save lychee cache

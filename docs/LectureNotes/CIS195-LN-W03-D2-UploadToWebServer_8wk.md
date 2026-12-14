@@ -21,7 +21,7 @@ author: Brian Bird
 - The CIT Department's web server: <a href="http://citstudent.lanecc.edu" target="_blank">citstudent</a>.
   - <a href="http://citstudent.lanecc.edu/~brianb/southindia/" target="_blank">My South India website</a>
   - I will send you your username and password for citstudent.
-  - Instructions for [changing your password on citstudent](../Lessons/ChangingYourPasswordOnLinux.html).
+  - Instructions for [changing your password on citstudent](../Lessons/ChangingYourPasswordOnLinux.md).
 - Apps for uploading files to a server.
 - [Instructions](../Lessons/UploadingWebSites.html) for uploading files to citstudent.
 

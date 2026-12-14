@@ -9,7 +9,7 @@ author: Brian Bird
 
 <h2>CIS195, Web Authoring</h2>
 
-The term project is worth 250 points. See the [Term Project Requirements](CIS195TermProjectRequirements.html) for what each item asks for.
+The term project is worth 250 points. See the [Term Project Requirements](CIS195TermProjectRequirements.md) for what each item asks for.
 
 ### Part 1: Appearance
 
