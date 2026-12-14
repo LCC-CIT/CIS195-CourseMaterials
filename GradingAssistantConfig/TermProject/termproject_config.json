@@ -54,8 +54,22 @@
       },
       {
         "id": "nav_pages",
-        "regex": "<nav[\\s>][\\s\\S]*",
+        "regex": "^(?=[\\s\\S]*?<nav[\\s>]|[\\s\\S]*?<(?:a|button)\\b(?:[\\s\\S]{0,300}?<(?:a|button)\\b){3})[\\s\\S]+",
         "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "nav_element",
+        "regex": "<nav[\\s>]",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "nav_styled",
+        "regex": "(?:^|[{}>])\\s*(?:/\\*[\\s\\S]*?\\*/\\s*)*[^{}<;@/]*?(?:nav|menu|button|btn)[^{}<;@/]*\\{",
+        "fileRegex": "\\.(css|html?)$",
         "fileFlags": "i",
         "flags": "i"
       },
@@ -172,12 +186,34 @@
       "featureId": "nav_pages",
       "minCount": 5,
       "scoring": "proportional",
-      "maxScore": 25,
+      "maxScore": 16,
       "msg": "A navigation bar on each page",
       "failMsg": "On some",
       "stockComments": {
         "partial": "On some",
         "zero": "Missing"
+      },
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "type": "feature",
+      "featureId": "nav_element",
+      "maxScore": 4,
+      "msg": "Uses a nav element",
+      "stockComments": {
+        "zero": "No nav element"
+      },
+      "cell": "C11",
+      "commentCell": "E11"
+    },
+    {
+      "type": "feature",
+      "featureId": "nav_styled",
+      "maxScore": 5,
+      "msg": "Navigation styled with CSS",
+      "stockComments": {
+        "zero": "Nav not styled"
       },
       "cell": "C11",
       "commentCell": "E11"
@@ -264,10 +300,12 @@
       "type": "feature",
       "featureId": "stylesheet_pages",
       "minCount": 5,
+      "scoring": "proportional",
       "maxScore": 12,
       "msg": "A linked style sheet on each page",
-      "failMsg": "Missing on some pages",
+      "failMsg": "On some",
       "stockComments": {
+        "partial": "On some",
         "zero": "Missing"
       },
       "cell": "C20",
