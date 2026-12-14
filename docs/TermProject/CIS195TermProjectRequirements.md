@@ -1,3 +1,10 @@
+---
+title: Term Project Requirements
+description: Requirements for the CIS 195 term project, a multi-page web site of your choice.
+keywords: term project, requirements, web site
+material: Lab Instructions
+author: Brian Bird
+---
 <h1>Term Project Requirements</h1>
 
 <h2>CIS195, Web Authoring</h2>
