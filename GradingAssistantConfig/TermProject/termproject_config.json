@@ -53,6 +53,20 @@
         "flags": "i"
       },
       {
+        "id": "footer_copyright",
+        "regex": "<footer[\\s>](?:(?!</footer>)[\\s\\S])*?(?:©|&copy;|&#169;|&#xa9;|\\bcopyright\\b)",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "footer_date",
+        "regex": "<footer[\\s>](?:(?!</footer>)[\\s\\S])*?(?:\\blast[\\s-]+(?:modified|updated|revised|edited|changed)\\b|lastModified|\\b\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{2,4}\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}|\\b\\d{1,2}(?:st|nd|rd|th)?\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?,?\\s+\\d{4})",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
         "id": "nav_pages",
         "regex": "^(?=[\\s\\S]*?<nav[\\s>]|[\\s\\S]*?<(?:a|button)\\b(?:[\\s\\S]{0,300}?<(?:a|button)\\b){3})[\\s\\S]+",
         "fileRegex": "\\.html?$",
@@ -170,12 +184,34 @@
       "featureId": "footer_pages",
       "minCount": 5,
       "scoring": "proportional",
-      "maxScore": 13,
+      "maxScore": 9,
       "msg": "A footer on each page",
       "failMsg": "On some",
       "stockComments": {
         "partial": "On some",
         "zero": "Missing"
+      },
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "type": "feature",
+      "featureId": "footer_copyright",
+      "maxScore": 2,
+      "msg": "Copyright in the footer",
+      "stockComments": {
+        "zero": "No copyright"
+      },
+      "cell": "C10",
+      "commentCell": "E10"
+    },
+    {
+      "type": "feature",
+      "featureId": "footer_date",
+      "maxScore": 2,
+      "msg": "Last-modified date in the footer",
+      "stockComments": {
+        "zero": "No date"
       },
       "cell": "C10",
       "commentCell": "E10"
@@ -342,7 +378,7 @@
       "commentCell": "E22"
     },
     {
-      "label": "Syntax of HTML and CSS",
+      "label": "Syntax of HTML",
       "type": "html_validate",
       "maxScore": 5,
       "tolerance": 3,
@@ -354,7 +390,7 @@
       "commentCell": "E23"
     },
     {
-      "label": "Syntax of HTML and CSS",
+      "label": "Syntax of CSS",
       "type": "css_validate",
       "maxScore": 5,
       "tolerance": 3,
@@ -436,7 +472,8 @@
         {
           "relaxed": true
         }
-      ]
+      ],
+      "wcag/h37": "off"
     }
   },
   "canvas": {
