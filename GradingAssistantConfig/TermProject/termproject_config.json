@@ -565,6 +565,15 @@
         }
       ],
       "wcag/h37": "off"
+    },
+    "htmlElements": {
+      "html": {
+        "attributes": {
+          "lang": {
+            "required": false
+          }
+        }
+      }
     }
   },
   "canvas": {
