@@ -139,7 +139,7 @@
       },
       {
         "id": "semantic_pages",
-        "regex": "^(?=[\\s\\S]*<section[\\s>])(?=[\\s\\S]*<article[\\s>])(?=[\\s\\S]*<header[\\s>])[\\s\\S]+",
+        "regex": "<(section|article|header)[\\s>](?![\\s\\S]*<\\1[\\s>])",
         "fileRegex": "\\.html?$",
         "fileFlags": "i",
         "flags": "i"
@@ -455,14 +455,15 @@
       "scoring": "proportional",
       "maxScore": 5,
       "msg": "Section, article and header on each page",
-      "failMsg": "Some",
+      "failMsg": "Section, article and header",
       "stockComments": {
         "partial": "Some",
         "zero": "Missing"
       },
       "cell": "C22",
       "commentCell": "E22",
-      "outOf": "pages"
+      "outOf": "pages",
+      "outOfEach": 3
     },
     {
       "label": "Syntax of HTML",
