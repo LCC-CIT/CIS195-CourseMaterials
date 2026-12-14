@@ -23,6 +23,11 @@
         "description": "table column headings (th cells or a thead row)"
       },
       {
+        "id": "embedded_style_any",
+        "selector": "style",
+        "description": "embedded style sheet"
+      },
+      {
         "id": "embedded_style",
         "selector": "head style",
         "description": "embedded style sheet in a page's head"
@@ -351,12 +356,25 @@
       "label": "One embedded style",
       "type": "element_check",
       "ids": [
-        "embedded_style"
+        "embedded_style_any"
       ],
-      "maxScore": 12,
+      "maxScore": 6,
       "msg": "An embedded style sheet",
       "stockComments": {
         "zero": "Missing"
+      },
+      "cell": "C21",
+      "commentCell": "E21"
+    },
+    {
+      "type": "element_check",
+      "ids": [
+        "embedded_style"
+      ],
+      "maxScore": 6,
+      "msg": "In a page's head",
+      "stockComments": {
+        "zero": "No"
       },
       "cell": "C21",
       "commentCell": "E21"
