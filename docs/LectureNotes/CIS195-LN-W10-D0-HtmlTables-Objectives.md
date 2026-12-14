@@ -78,7 +78,7 @@ This week you will learn how to create tables using HTML and style them using CS
 
 - Take reading quiz 9 by Thursday, Dec. 3.
 - Submit Lab 8 by Thursday, Dec. 3.
-- Submit your [term project](../TermProject/CIS195TermProjectRequirements.md) by Sunday, Dec. 6.
+- Submit your [term project](../TermProject/CIS195TermProjectRequirements.html) by Sunday, Dec. 6.
 - Take the practice final quiz: Open Tuesday, Dec. 1 through Monday, Dec. 7.
 
 ### ToDo Next Week (Finals Week)
