@@ -19,8 +19,8 @@
       },
       {
         "id": "table_headings",
-        "selector": "table th",
-        "description": "table column headings"
+        "selector": "table th, table thead tr",
+        "description": "table column headings (th cells or a thead row)"
       },
       {
         "id": "embedded_style",
@@ -219,7 +219,7 @@
       "maxCount": 0,
       "maxScore": 7,
       "msg": "Images have alt text",
-      "failMsg": "Images with no alt text",
+      "failMsg": "Images with empty or missing alt text",
       "stockComments": {
         "partial": "Some",
         "zero": "No"
