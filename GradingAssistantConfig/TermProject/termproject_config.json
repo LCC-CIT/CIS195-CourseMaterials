@@ -152,6 +152,20 @@
         "flags": "i"
       },
       {
+        "id": "content_images",
+        "regex": "<img\\b(?!(?:(?!<(?:header|nav|footer)[\\s>])[\\s\\S])*<\\/(?:header|nav|footer)>)",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
+        "id": "figure_images",
+        "regex": "<figure[\\s>](?:(?!<\\/figure>)[\\s\\S])*?<img\\b",
+        "fileRegex": "\\.html?$",
+        "fileFlags": "i",
+        "flags": "i"
+      },
+      {
         "id": "img_with_alt",
         "regex": "<img\\b(?=[^>]*\\balt\\s*=\\s*(?:\"\\s*[^\"\\s]|'\\s*[^'\\s]|[^\"'\\s>]))[^>]*>",
         "fileRegex": "\\.html?$",
@@ -350,12 +364,28 @@
     },
     {
       "label": "At least 3 figures",
-      "type": "element_check",
-      "ids": [
-        "figures"
-      ],
-      "maxScore": 12,
-      "msg": "At least 3 figures with images",
+      "type": "feature",
+      "featureId": "content_images",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 8,
+      "msg": "Images in the page content",
+      "successMsg": "Images in the page content",
+      "failMsg": "Images in the page content",
+      "stockComments": {
+        "zero": "None"
+      },
+      "cell": "C13",
+      "commentCell": "E13"
+    },
+    {
+      "type": "feature",
+      "featureId": "figure_images",
+      "minCount": 3,
+      "scoring": "proportional",
+      "maxScore": 4,
+      "msg": "Images inside figures",
+      "failMsg": "Some",
       "stockComments": {
         "zero": "None"
       },
