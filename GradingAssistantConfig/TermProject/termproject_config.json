@@ -197,9 +197,10 @@
       "scoring": "proportional",
       "maxScore": 9,
       "msg": "A header on each page",
-      "failMsg": "On some",
+      "successMsg": "Header on every page",
+      "failMsg": "Header on some pages",
       "stockComments": {
-        "partial": "On some",
+        "partial": "Header on some pages",
         "zero": "Missing"
       },
       "cell": "C8",
@@ -234,9 +235,10 @@
       "scoring": "proportional",
       "maxScore": 5,
       "msg": "A footer on each page",
-      "failMsg": "On some",
+      "successMsg": "Footer on every page",
+      "failMsg": "Footer on some pages",
       "stockComments": {
-        "partial": "On some",
+        "partial": "Footer on some pages",
         "zero": "Missing"
       },
       "cell": "C10",
@@ -285,9 +287,10 @@
       "scoring": "proportional",
       "maxScore": 12,
       "msg": "A navigation bar on each page",
-      "failMsg": "On some",
+      "successMsg": "Navigation bar on every page",
+      "failMsg": "Navigation bar on some pages",
       "stockComments": {
-        "partial": "On some",
+        "partial": "Navigation bar on some pages",
         "zero": "Missing"
       },
       "cell": "C11",
